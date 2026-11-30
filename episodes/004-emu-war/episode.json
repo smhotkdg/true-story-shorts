@@ -1,0 +1,227 @@
+{
+  "id": "004-emu-war",
+  "title_lines": [
+    "기관총 들고 새와 싸운 군대",
+    "누가 이겼을까?"
+  ],
+  "scenes": [
+    {
+      "text": "1932년 호주, 군대가 *새*를 상대로 전쟁에 나섭니다.",
+      "shots": [
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu close up",
+          "note": "정면을 노려보는 에뮤 얼굴 (웃긴 표정)"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu walking",
+          "note": "걸어오는 에뮤"
+        }
+      ]
+    },
+    {
+      "text": "상대는 사람 키만 한 새, 에뮤. 무려 *[2만|이만] 마리*가 밀밭으로 몰려왔거든요.",
+      "shots": [
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emus running",
+          "note": "떼로 달리는 에뮤"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "wheat field",
+          "note": "바람에 흔들리는 밀밭"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu flock",
+          "note": "에뮤 무리"
+        }
+      ]
+    },
+    {
+      "text": "농부들의 [SOS에|에스오에스에] 군대가 출동합니다. 병사 *세 명,* 기관총 *두 정,* 그리고 총알 *[1만|만] 발.*",
+      "shots": [
+        {
+          "source": "archive",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "1930s army trucks",
+          "note": "1930년대 군용 트럭·병사 (기록 필름, 분위기 컷)"
+        },
+        {
+          "source": "archive",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "Lewis gun",
+          "note": "루이스 기관총 기록 필름 (1차대전 훈련 영상 등)"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "vintage bullets",
+          "note": "오래된 탄약 클로즈업"
+        }
+      ]
+    },
+    {
+      "text": "첫 매복! 에뮤 떼가 다가오자 방아쇠를 당기는데… *기관총이 고장*납니다.",
+      "shots": [
+        {
+          "source": "archive",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "machine gun training film",
+          "note": "기관총을 조준하는 옛 필름"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu running towards camera",
+          "note": "카메라 쪽으로 달려오는 에뮤"
+        }
+      ]
+    },
+    {
+      "text": "에뮤들은 *뿔뿔이 흩어져* 사방으로 도망가 버리죠.",
+      "shots": [
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emus running away",
+          "note": "흩어져 달아나는 에뮤"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu running field",
+          "note": "들판을 질주하는 에뮤"
+        }
+      ]
+    },
+    {
+      "text": "일주일 동안 쏜 총알만 [2,500발.|이천오백발.] 결과는… 많아야 *200마리* 남짓.",
+      "shots": [
+        {
+          "source": "archive",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "machine gun firing old film",
+          "note": "연사하는 옛 기관총 필름"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu staring",
+          "note": "멀뚱히 쳐다보는 에뮤"
+        }
+      ]
+    },
+    {
+      "text": "지휘관은 보고서에 이렇게 남겼습니다. \"에뮤는 *탱크처럼* 기관총을 견딘다.\"",
+      "shots": [
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "vintage typewriter",
+          "note": "옛날 타자기 타이핑 (분위기)"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu close up",
+          "note": "당당한 에뮤 클로즈업"
+        }
+      ]
+    },
+    {
+      "text": "결국 군대는 *철수.* 신문들은 이 일을 *에뮤 전쟁*이라고 불렀습니다.",
+      "shots": [
+        {
+          "source": "archive",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "1930s newspaper printing press",
+          "note": "1930년대 신문 인쇄기 기록 필름"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu walking away",
+          "note": "유유히 걸어가는 에뮤 뒷모습"
+        }
+      ]
+    },
+    {
+      "text": "그 뒤로 다시 출동도 했지만, 에뮤는 지금도, 호주 곳곳을 *당당하게* 뛰어다니고 있죠.",
+      "shots": [
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu australia outback",
+          "note": "호주 오지의 에뮤"
+        },
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu family",
+          "note": "새끼와 함께 걷는 에뮤"
+        }
+      ]
+    },
+    {
+      "text": "여러분이 보기에, 이 전쟁의 승자는 누구인가요?",
+      "shots": [
+        {
+          "source": "pexels",
+          "type": "video",
+          "id": null,
+          "start": 0,
+          "query": "emu looking at camera",
+          "note": "카메라를 빤히 보는 에뮤 (마무리 컷)"
+        }
+      ]
+    }
+  ]
+}
