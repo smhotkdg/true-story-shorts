@@ -1,6 +1,5 @@
 [
   {
-    "scene": 1,
     "nasa_id": "KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664",
     "title": "Apollo 13 Launch and Post-Launch",
     "date_created": "1970-04-11T00:00:00Z",
@@ -9,22 +8,38 @@
     "url": "https://images.nasa.gov/details/KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664",
     "file": "http://images-assets.nasa.gov/video/KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664/KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664~orig.mp4",
     "license": "NASA media — generally not subject to U.S. copyright",
-    "rights_warning": false
+    "rights_warning": false,
+    "used_in": [
+      "1-1",
+      "1-2",
+      "1-3"
+    ]
   },
   {
-    "scene": 2,
-    "nasa_id": "S70-34902",
-    "title": "View of Mission Control Center during the Apollo 13 oxygen cell failure",
-    "date_created": "2018-03-29T00:00:00Z",
-    "center": "JSC",
+    "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+    "title": "Fred Haise - An American Hero",
+    "date_created": "2021-12-14T00:00:00Z",
+    "center": "AFRC",
     "credit": "NASA",
-    "url": "https://images.nasa.gov/details/S70-34902",
-    "file": "http://images-assets.nasa.gov/image/S70-34902/S70-34902~orig.jpg",
+    "url": "https://images.nasa.gov/details/AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
     "license": "NASA media — generally not subject to U.S. copyright",
-    "rights_warning": false
+    "rights_warning": false,
+    "used_in": [
+      "2-1",
+      "3-1",
+      "4-1",
+      "4-2",
+      "4-3",
+      "5-1",
+      "5-2",
+      "6-2",
+      "7-1",
+      "8-1",
+      "9-1",
+      "9-2"
+    ]
   },
   {
-    "scene": 3,
     "nasa_id": "7010516",
     "title": "Saturn Apollo Program",
     "date_created": "1970-04-01T00:00:00Z",
@@ -33,34 +48,12 @@
     "url": "https://images.nasa.gov/details/7010516",
     "file": "http://images-assets.nasa.gov/image/7010516/7010516~orig.jpg",
     "license": "NASA media — generally not subject to U.S. copyright",
-    "rights_warning": false
+    "rights_warning": false,
+    "used_in": [
+      "3-2"
+    ]
   },
   {
-    "scene": 4,
-    "nasa_id": "AS13-59-8562",
-    "title": "View of damaged Apollo 13 Service Module from the Lunar/Command Modules",
-    "date_created": "1970-04-17T00:00:00Z",
-    "center": "JSC",
-    "credit": "NASA",
-    "url": "https://images.nasa.gov/details/AS13-59-8562",
-    "file": "http://images-assets.nasa.gov/image/AS13-59-8562/AS13-59-8562~orig.jpg",
-    "license": "NASA media — generally not subject to U.S. copyright",
-    "rights_warning": false
-  },
-  {
-    "scene": 5,
-    "nasa_id": "as13-59-8484",
-    "title": "Astronaut James Lovell at his position in the Lunar Module",
-    "date_created": "1970-04-14T00:00:00Z",
-    "center": "JSC",
-    "credit": "NASA",
-    "url": "https://images.nasa.gov/details/as13-59-8484",
-    "file": "http://images-assets.nasa.gov/image/as13-59-8484/as13-59-8484~orig.jpg",
-    "license": "NASA media — generally not subject to U.S. copyright",
-    "rights_warning": false
-  },
-  {
-    "scene": 6,
     "nasa_id": "as13-62-8929",
     "title": "Interior view of \"mail box\" for purging carbon dioxide from Lunar Module",
     "date_created": "1970-04-14T00:00:00Z",
@@ -69,10 +62,12 @@
     "url": "https://images.nasa.gov/details/as13-62-8929",
     "file": "http://images-assets.nasa.gov/image/as13-62-8929/as13-62-8929~orig.jpg",
     "license": "NASA media — generally not subject to U.S. copyright",
-    "rights_warning": false
+    "rights_warning": false,
+    "used_in": [
+      "6-1"
+    ]
   },
   {
-    "scene": 7,
     "nasa_id": "S70-35013",
     "title": "S70-35013",
     "date_created": "1970-04-15T00:00:00Z",
@@ -81,10 +76,12 @@
     "url": "https://images.nasa.gov/details/S70-35013",
     "file": "http://images-assets.nasa.gov/image/S70-35013/S70-35013~orig.jpg",
     "license": "NASA media — generally not subject to U.S. copyright",
-    "rights_warning": false
+    "rights_warning": false,
+    "used_in": [
+      "7-2"
+    ]
   },
   {
-    "scene": 8,
     "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
     "title": "Apollo 13 Splashdown and Recovery",
     "date_created": "1970-04-17T00:00:00Z",
@@ -93,18 +90,10 @@
     "url": "https://images.nasa.gov/details/KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
     "file": "http://images-assets.nasa.gov/video/KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373/KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373~orig.mp4",
     "license": "NASA media — generally not subject to U.S. copyright",
-    "rights_warning": false
-  },
-  {
-    "scene": 9,
-    "nasa_id": "S70-35606",
-    "title": "Apollo 13 Crew - Prime Recovery Ship - USS Iwo Jima",
-    "date_created": "1970-04-17T00:00:00Z",
-    "center": "JSC",
-    "credit": "NASA",
-    "url": "https://images.nasa.gov/details/S70-35606",
-    "file": "http://images-assets.nasa.gov/image/S70-35606/S70-35606~orig.jpg",
-    "license": "NASA media — generally not subject to U.S. copyright",
-    "rights_warning": false
+    "rights_warning": false,
+    "used_in": [
+      "7-3",
+      "8-2"
+    ]
   }
 ]

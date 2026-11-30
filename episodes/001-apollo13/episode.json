@@ -11,20 +11,22 @@
         {
           "type": "video",
           "nasa_id": "KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664",
-          "start": 1173,
-          "note": "발사 순간"
+          "start": 1165,
+          "note": "발사대 점화·화염",
+          "dur": 2.0
         },
         {
           "type": "video",
           "nasa_id": "KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664",
-          "start": 1181,
-          "note": "scan_video로 상승 장면 확인 후 start 조정"
+          "start": 1176,
+          "note": "상승하는 새턴 V",
+          "dur": 2.0
         },
         {
           "type": "video",
           "nasa_id": "KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664",
-          "start": 1189,
-          "note": "scan_video로 다른 각도 확인 후 start 조정"
+          "start": 1201,
+          "note": "하늘로 솟는 로켓"
         }
       ]
     },
@@ -33,10 +35,9 @@
       "shots": [
         {
           "type": "video",
-          "nasa_id": null,
-          "start": 0,
-          "query": "Apollo 13 mission control",
-          "note": "관제실 영상. 없으면 image S70-34902"
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 153.6,
+          "note": "관제실에서 전화로 대응하는 엔지니어들 (1970 기록 필름)"
         }
       ]
     },
@@ -45,15 +46,15 @@
       "shots": [
         {
           "type": "video",
-          "nasa_id": null,
-          "start": 0,
-          "query": "Apollo 13 service module jettison",
-          "note": "버려지는 기계선 영상(파손 부위)"
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 59.6,
+          "note": "떨어져 나간 기계선 (기내 촬영)",
+          "dur": 2.5
         },
         {
           "type": "image",
-          "nasa_id": "AS13-59-8562",
-          "note": "파손된 기계선 사진"
+          "nasa_id": "7010516",
+          "note": "파손 부위가 드러난 기계선 사진"
         }
       ]
     },
@@ -62,22 +63,23 @@
       "shots": [
         {
           "type": "video",
-          "nasa_id": null,
-          "start": 0,
-          "query": "Apollo 13 lunar module onboard",
-          "note": "착륙선 내부 기내 필름"
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 64.0,
+          "note": "우주선 안의 승무원 (기내 필름)",
+          "dur": 2.2
         },
         {
           "type": "video",
-          "nasa_id": null,
-          "start": 0,
-          "query": "Apollo 13 television transmission",
-          "note": "기내 TV 중계"
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 156.5,
+          "note": "어두운 착륙선 안의 승무원",
+          "dur": 2.8
         },
         {
-          "type": "image",
-          "nasa_id": "as13-59-8484",
-          "note": "착륙선 안의 러벨"
+          "type": "video",
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 159.5,
+          "note": "점검표를 넘기는 승무원"
         }
       ]
     },
@@ -86,17 +88,16 @@
       "shots": [
         {
           "type": "video",
-          "nasa_id": null,
-          "start": 0,
-          "query": "Apollo 13 onboard crew",
-          "note": "좁은 착륙선 속 승무원"
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 175.5,
+          "note": "좁은 착륙선에서 웅크린 승무원",
+          "dur": 2.4
         },
         {
           "type": "video",
-          "nasa_id": null,
-          "start": 0,
-          "query": "Apollo 13 Houston We've Got a Problem",
-          "note": "NASA 1970 기록 필름에서 위기 장면"
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 188.4,
+          "note": "착륙선 속 승무원"
         }
       ]
     },
@@ -106,14 +107,14 @@
         {
           "type": "image",
           "nasa_id": "as13-62-8929",
-          "note": "실제 메일박스 필터"
+          "note": "실제 메일박스 필터 사진",
+          "dur": 2.2
         },
         {
           "type": "video",
-          "nasa_id": null,
-          "start": 0,
-          "query": "Apollo 13 lithium hydroxide canister",
-          "note": "필터 관련 영상"
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 183.5,
+          "note": "메일박스 필터 기내 필름 → 승무원"
         }
       ]
     },
@@ -122,22 +123,22 @@
       "shots": [
         {
           "type": "video",
-          "nasa_id": null,
-          "start": 0,
-          "query": "Apollo 13 mission control engineers",
-          "note": "지상 엔지니어·관제실 영상"
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 178.0,
+          "note": "도면을 보는 손 → 관제 요원 클로즈업",
+          "dur": 3.0
         },
         {
           "type": "image",
           "nasa_id": "S70-35013",
-          "note": "슬레이턴이 필터 어댑터 시연"
+          "note": "지상에서 만든 메일박스 시제품",
+          "dur": 2.2
         },
         {
           "type": "video",
-          "nasa_id": null,
-          "start": 0,
-          "query": "Apollo 13 Houston We've Got a Problem",
-          "note": "기록 필름의 작업 장면"
+          "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
+          "start": 330,
+          "note": "휴스턴 관제실 전경"
         }
       ]
     },
@@ -146,21 +147,16 @@
       "shots": [
         {
           "type": "video",
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 194.0,
+          "note": "낙하산을 펴고 바다에 착수",
+          "dur": 2.8
+        },
+        {
+          "type": "video",
           "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
           "start": 1160,
-          "note": "착수 장면"
-        },
-        {
-          "type": "video",
-          "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
-          "start": 1168,
-          "note": "scan_video로 낙하산·착수 확인 후 start 조정"
-        },
-        {
-          "type": "video",
-          "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
-          "start": 1176,
-          "note": "scan_video로 확인 후 start 조정"
+          "note": "바다에 뜬 사령선"
         }
       ]
     },
@@ -169,14 +165,16 @@
       "shots": [
         {
           "type": "video",
-          "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
-          "start": 1190,
-          "note": "scan_video로 회수·승무원 장면 찾아 start 조정"
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 68.0,
+          "note": "구명 뗏목과 사령선 회수",
+          "dur": 2.0
         },
         {
-          "type": "image",
-          "nasa_id": "S70-35606",
-          "note": "이오지마함 위 승무원"
+          "type": "video",
+          "nasa_id": "AFRC-2011-10974-Fred_Haise_Tribute_JetHawks",
+          "start": 204.0,
+          "note": "회수함에서 손 흔드는 세 승무원"
         }
       ]
     }
