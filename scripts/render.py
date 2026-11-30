@@ -314,12 +314,18 @@ def image_motion(kind, frames, fw, fh):
     return f"z='{z}':x='(iw-iw/zoom)*(1-{p})':y='ih/2-(ih/zoom/2)'"
 
 
-def render_shot(cfg, src, is_video, start, dur, out, motion="zoom_in"):
+def render_shot(cfg, src, is_video, start, dur, out, motion="zoom_in", manual_crop=None):
     W, H, fps = cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"]
     L = cfg["layout"]
     iw, ih = video_dims(src)
     crop = ""
-    if is_video:
+    if is_video and manual_crop:
+        # 컷의 "crop": "w:h:x:y" (원본 픽셀) — 화면 속 화면·자막이 박힌 편집본에서 원본 화면만 잘라 쓸 때
+        c = [int(v) for v in str(manual_crop).split(":")]
+        c[0], c[1] = c[0] - c[0] % 2, c[1] - c[1] % 2
+        iw, ih = c[0], c[1]
+        crop = f"crop={c[0]}:{c[1]}:{c[2]}:{c[3]},"
+    elif is_video:
         c = detect_crop(src, start, dur)
         if c and (c[0] < iw - 4 or c[1] < ih - 4):
             iw, ih = c[0], c[1]
@@ -422,7 +428,7 @@ def main():
             motion = MOTIONS[motion_i % len(MOTIONS)]
             if not vid:
                 motion_i += 1
-            info = render_shot(cfg, src, vid, float(sh.get("start", 0)), fr / fps, out, motion)
+            info = render_shot(cfg, src, vid, float(sh.get("start", 0)), fr / fps, out, motion, sh.get("crop"))
             print(f"   컷 {k}: {'영상' if vid else '사진'} {src.name[:50]} {fr / fps:.2f}s"
                   + (f" (start {sh.get('start', 0)}s)" if vid else f" ({motion})"))
             timeline.append({"scene": i, "shot": k, "type": "video" if vid else "image",

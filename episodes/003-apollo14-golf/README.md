@@ -51,7 +51,10 @@
 여러분이라면 달에 딱 하나만 몰래 가져갈 수 있다면, 뭘 챙기시겠어요? 🤔
 
 📼 영상 출처: NASA (퍼블릭 도메인)
-(영상 완성 후 sources.json 기준으로 채우기)
+- "Apollo 14 'A Wild Place Up Here'" (NASA, 2021) — 1971 TV 중계·기록 영상 구간
+- "Apollo 14 Launch Coverage" (NASA)
+- 사진: S71-16638, s71-20784, as14-68-9414 (1971), PIA12897 (NASA LRO)
+https://images.nasa.gov
 
 #아폴로14 #달골프 #우주 #NASA #실화 #쇼츠 #실화필름
 ```

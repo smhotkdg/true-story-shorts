@@ -1,0 +1,98 @@
+[
+  {
+    "source": "nasa",
+    "id": "S71-16638",
+    "title": "Astronaut Alan Shepard undergoes suiting up operations during Apollo 14",
+    "date": "1971-01-31T00:00:00Z",
+    "credit": "NASA",
+    "url": "https://images.nasa.gov/details/S71-16638",
+    "license": "NASA media — generally not subject to U.S. copyright",
+    "rights_warning": false,
+    "nasa_id": "S71-16638",
+    "used_in": [
+      "1-1"
+    ]
+  },
+  {
+    "source": "nasa",
+    "id": "Apollo 14 Launch Coverage",
+    "title": "Apollo 14 Launch Coverage",
+    "date": "2021-01-28T00:00:00Z",
+    "credit": "NASA",
+    "url": "https://images.nasa.gov/details/Apollo%2014%20Launch%20Coverage",
+    "license": "NASA media — generally not subject to U.S. copyright",
+    "rights_warning": false,
+    "nasa_id": "Apollo 14 Launch Coverage",
+    "used_in": [
+      "1-2"
+    ]
+  },
+  {
+    "source": "nasa",
+    "id": "Apollo 14 ‘A Wild Place Up Here’",
+    "title": "Apollo 14 ‘A Wild Place Up Here’",
+    "date": "2021-01-30T00:00:00Z",
+    "credit": "NASA",
+    "url": "https://images.nasa.gov/details/Apollo%2014%20%E2%80%98A%20Wild%20Place%20Up%20Here%E2%80%99",
+    "license": "NASA media — generally not subject to U.S. copyright",
+    "rights_warning": false,
+    "nasa_id": "Apollo 14 ‘A Wild Place Up Here’",
+    "used_in": [
+      "2-1",
+      "3-1",
+      "3-2",
+      "4-1",
+      "4-2",
+      "5-1",
+      "6-1",
+      "7-1",
+      "8-2",
+      "9-1",
+      "10-1",
+      "11-1",
+      "11-2"
+    ]
+  },
+  {
+    "source": "nasa",
+    "id": "s71-20784",
+    "title": "Television transmission at end of second extravehicular activity",
+    "date": "1971-02-06T00:00:00Z",
+    "credit": "NASA",
+    "url": "https://images.nasa.gov/details/s71-20784",
+    "license": "NASA media — generally not subject to U.S. copyright",
+    "rights_warning": false,
+    "nasa_id": "s71-20784",
+    "used_in": [
+      "2-2"
+    ]
+  },
+  {
+    "source": "nasa",
+    "id": "PIA12897",
+    "title": "Trail of Discovery at Fra Mauro",
+    "date": "2009-08-19T01:08:19Z",
+    "credit": "NASA",
+    "url": "https://images.nasa.gov/details/PIA12897",
+    "license": "NASA media — generally not subject to U.S. copyright",
+    "rights_warning": false,
+    "nasa_id": "PIA12897",
+    "used_in": [
+      "8-1"
+    ]
+  },
+  {
+    "source": "nasa",
+    "id": "as14-68-9414",
+    "title": "Astronaut Alan Shepard stands beside large boulder found by Apollo 14 crew",
+    "date": "1971-02-06T00:00:00Z",
+    "credit": "NASA",
+    "url": "https://images.nasa.gov/details/as14-68-9414",
+    "license": "NASA media — generally not subject to U.S. copyright",
+    "rights_warning": false,
+    "nasa_id": "as14-68-9414",
+    "used_in": [
+      "10-2"
+    ]
+  }
+]
