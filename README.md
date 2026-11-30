@@ -19,6 +19,8 @@ scripts/
   fetch.py                  NASA·Internet Archive·Pexels 소재 검색(--search --source)·후보(--candidates)·다운로드 + sources.json
   fetch_nasa.py             (fetch.py가 쓰는 NASA 모듈, 단독 실행도 가능)
   scan_video.py             긴 기록 필름을 타임스탬프 프레임 시트로 훑어보기 → 컷 start 고르기
+  frames.py                 영상 길이·해상도 확인, 특정 시각 프레임 추출
+  clean.py                  임시 파일 정리 (셸 rm 대신)
   render.py                 장면 합성 → 자막(ASS) → 최종 mp4
   verify.py                 해상도·길이·자막 가로 중앙 정렬 검증 + 콘택트 시트
   make_dummy.py             (테스트용) 가짜 소재·음성으로 파이프라인 점검

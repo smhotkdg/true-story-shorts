@@ -8,3 +8,4 @@ episodes/*/output/
 .DS_Store
 Thumbs.db
 .voice_cache.json
+build/

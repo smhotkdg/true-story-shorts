@@ -4,6 +4,22 @@
 - 확인 질문 없이 끝까지 한 번에 진행한다. 막히면 원인을 고치고 계속 진행한 뒤, 마지막에 결과와 남은 문제만 보고한다.
 - 단, `.env`의 API 키는 직접 만들거나 출력하지 않는다. 키가 없으면 그 단계만 멈추고 알린다.
 
+## 명령 실행 규칙 (확인 창이 뜨지 않게)
+사용자가 자리에 없어도 끝까지 진행되도록, 권한 확인 창을 띄우는 셸 명령 패턴을 쓰지 않는다.
+- **명령은 항상 레포 최상위에서, 레포 스크립트로** 실행한다: `python scripts/<도구>.py ...`. 명령 앞에 `cd ... &&`를 붙이지 않는다.
+- **`rm`, `rm -rf`, `del`, `rmdir`, `mv`로 파일을 지우거나 옮기지 않는다.** 정리는 `python scripts/clean.py <ep>`.
+- **`python - <<EOF` 같은 즉석 스크립트, `$TEMP`·`/tmp` 등 레포 밖 경로를 쓰지 않는다.** 필요한 작업은 아래 도구로 하고, 없는 기능이 필요하면 `scripts/`에 새 스크립트 파일을 만들어 실행한다 (임시 파일은 `episodes/<ep>/build/tmp/`).
+- 셸 파이프(`|`)·여러 명령 연결(`&&`, `;`)은 최소화한다. 한 번에 한 명령.
+- 자주 쓰는 작업은 이미 도구가 있다:
+  | 하고 싶은 것 | 도구 |
+  |---|---|
+  | 소재 검색·후보 썸네일·다운로드 | `python scripts/fetch.py ...` |
+  | 영상 훑어보기(프레임 격자) | `python scripts/scan_video.py <ep> <키|파일> --every 1 --cols 10 --rows 8 --width 192` |
+  | 영상 길이·해상도 / 특정 시각 프레임 | `python scripts/frames.py <ep> <키|파일> --info` / `--at 12.5` |
+  | 나레이션 | `python scripts/tts_typecast.py <ep>` |
+  | 렌더 / 검증 | `python scripts/render.py <ep>` / `python scripts/verify.py <ep>` |
+  | 임시 파일 정리 | `python scripts/clean.py <ep>` |
+
 ## 화면 규칙 (모든 렌더에 적용)
 - 9:16, 1080x1920, 30fps.
 - **모든 텍스트·영상은 정확히 가로 중앙**: 좌우 여백이 같아야 한다. 렌더 후 `scripts/verify.py`로 반드시 검증하고, 실패하면 고쳐서 다시 렌더한다.
