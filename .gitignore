@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+episodes/*/assets/
+episodes/*/audio/
+episodes/*/build/
+episodes/*/output/
+.DS_Store
+Thumbs.db
+.voice_cache.json

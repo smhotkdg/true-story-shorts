@@ -1,0 +1,37 @@
+{
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "tail_seconds": 0.8
+  },
+  "layout": {
+    "fg_center_y": 0.53,
+    "fg_max_h": 0.62,
+    "title_font": "Pretendard Black",
+    "title_size": 86,
+    "title_line1_y": 0.225,
+    "title_line2_y": 0.272,
+    "sub_font": "Pretendard ExtraBold",
+    "sub_size": 74,
+    "sub_y": 0.45,
+    "sub_max_chars": 12,
+    "outline": 7,
+    "highlight_color": "#FFD400"
+  },
+  "tts": {
+    "voice_name": [
+      "모건",
+      "Morgan"
+    ],
+    "models": [
+      "ssfm-v31",
+      "ssfm-v30",
+      "ssfm-v21"
+    ],
+    "language": "kor",
+    "tempo": 1.05,
+    "target_lufs": -14,
+    "emotion_preset": "normal"
+  }
+}

@@ -1,0 +1,47 @@
+# true-story-shorts
+
+해외의 **저작권 걱정 없는 실제 기록 영상**에 한국어 나레이션을 입혀 만드는 실화 스토리 쇼츠.
+
+- 소재: NASA 영상·사진 (미국 정부 저작물, 일반적으로 저작권 대상 아님) → 이후 Prelinger Archives 등 퍼블릭 도메인 기록 영상으로 확장
+- 나레이션: Typecast **모건** 캐릭터, 대본 전체를 한 번에 생성 (단어 타임스탬프로 자막 싱크)
+- 포맷: 9:16, 45~60초, "역대급 순간 + 반전 나레이션" 스토리
+
+## 폴더 구조
+
+```
+config.json                 화면 레이아웃·폰트·TTS 설정 (전 에피소드 공통)
+fonts/                      Pretendard (OFL-1.1)
+scripts/
+  tts_typecast.py           episode.json 대본 → audio/narration.wav + timestamps.json
+  fetch_nasa.py             장면별 NASA 소재 검색·다운로드 + sources.json(출처 기록)
+  render.py                 장면 합성 → 자막(ASS) → 최종 mp4
+  verify.py                 해상도·길이·자막 가로 중앙 정렬 검증 + 콘택트 시트
+  make_dummy.py             (테스트용) 가짜 소재·음성으로 파이프라인 점검
+episodes/<번호-주제>/
+  episode.json              장면별 나레이션 + 화면 소재 지정
+  README.md                 대본·콘티·추천 제목·설명 문구
+  sources.json              실제 사용한 소재의 출처·라이선스 기록 (커밋 대상)
+  assets/ audio/ build/ output/   (생성물, git 제외)
+```
+
+## 실행 순서
+
+```bash
+# 0) 준비: Python 3.10+, ffmpeg(PATH), .env에 TYPECAST_API_KEY
+python scripts/tts_typecast.py 001-apollo13      # 나레이션 생성
+python scripts/fetch_nasa.py 001-apollo13 --candidates   # 장면별 후보 목록 확인
+python scripts/fetch_nasa.py 001-apollo13        # 소재 다운로드 + sources.json
+python scripts/render.py 001-apollo13            # 렌더
+python scripts/verify.py 001-apollo13            # 검증
+```
+
+더미 테스트: `python scripts/make_dummy.py 001-apollo13 && python scripts/render.py 001-apollo13 && python scripts/verify.py 001-apollo13`
+
+## 소재 원칙 (꼭 지키기)
+
+1. **퍼블릭 도메인 또는 상업적 이용 가능한 라이선스만** 사용. 스포츠 중계·방송·영화 화면은 쓰지 않는다.
+2. NASA 소재라도 설명에 `©`, `copyright`, 외부 기관 크레딧이 있으면 제외 (`fetch_nasa.py`가 자동 경고).
+3. NASA 로고·휘장을 화면의 주인공처럼 쓰지 않는다 (로고는 퍼블릭 도메인이 아님). NASA가 홍보·보증한 것처럼 보이게 하지 않는다.
+4. 원본 영상의 소리는 쓰지 않는다 (음악이 섞여 있을 수 있음). 나레이션만 사용.
+5. 대본은 직접 쓴 해설이 중심 — 다른 영상·기사 문장을 번역해 읽지 않는다 (유튜브 재사용·양산형 콘텐츠 정책).
+6. 업로드 설명란에 출처 표기: `영상 출처: NASA (퍼블릭 도메인)` + `sources.json`의 nasa_id 목록.

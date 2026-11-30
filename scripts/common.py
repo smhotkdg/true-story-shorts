@@ -1,0 +1,129 @@
+"""공통 유틸: 경로, 설정, 대본 토큰화, ffmpeg 호출."""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+
+def load_env():
+    p = ROOT / ".env"
+    if not p.exists():
+        return
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        v = v.strip().strip('"').strip("'")
+        if v:
+            os.environ.setdefault(k.strip(), v)
+
+
+def load_config():
+    return json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+
+
+def episode_dir(arg):
+    p = Path(arg)
+    if not (p / "episode.json").exists():
+        p = ROOT / "episodes" / arg
+    if not (p / "episode.json").exists():
+        sys.exit(f"[오류] episode.json을 찾을 수 없음: {arg}")
+    return p.resolve()
+
+
+def load_episode(ep):
+    return json.loads((ep / "episode.json").read_text(encoding="utf-8"))
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write_json(path, data):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def tokenize(text):
+    """공백 기준 토큰화. *강조* 표시를 떼고 (토큰, 강조여부) 목록 반환."""
+    toks, cur, cur_e, flag = [], "", False, False
+    for ch in text:
+        if ch == "*":
+            flag = not flag
+            continue
+        if ch.isspace():
+            if cur:
+                toks.append((cur, cur_e))
+            cur, cur_e = "", False
+            continue
+        cur += ch
+        cur_e = cur_e or flag
+    if cur:
+        toks.append((cur, cur_e))
+    return toks
+
+
+def plain(text):
+    return " ".join(t for t, _ in tokenize(text))
+
+
+def narration_text(episode):
+    return " ".join(plain(s["text"]) for s in episode["scenes"])
+
+
+def run(cmd, cwd=None, quiet=True):
+    cmd = [str(c) for c in cmd]
+    if quiet and cmd[0] == "ffmpeg":
+        cmd = [cmd[0], "-hide_banner", "-loglevel", "error"] + cmd[1:]
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        print("[명령 실패]", " ".join(cmd))
+        print(r.stderr[-3000:])
+        sys.exit(1)
+    return r.stdout
+
+
+def probe(path):
+    out = run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", path])
+    return json.loads(out)
+
+
+def video_dims(path):
+    for s in probe(path)["streams"]:
+        if s.get("codec_type") == "video":
+            w, h = int(s["width"]), int(s["height"])
+            rot = 0
+            for sd in s.get("side_data_list", []) or []:
+                if "rotation" in sd:
+                    rot = abs(int(float(sd["rotation"])))
+            if rot in (90, 270):
+                w, h = h, w
+            return w, h
+    sys.exit(f"[오류] 영상 스트림 없음: {path}")
+
+
+def duration(path):
+    return float(probe(path)["format"]["duration"])
+
+
+def even(x):
+    return int(round(x / 2.0)) * 2
+
+
+def ink_bbox_x(img, y0, y1, thr=60):
+    """y0~y1 구간에서 밝은 픽셀(글자)의 가로 범위 (min_x, max_x)."""
+    g = img.convert("L").crop((0, max(0, y0), img.width, min(img.height, y1)))
+    w, h = g.size
+    px = g.load()
+    cols = [x for x in range(w) if any(px[x, y] > thr for y in range(0, h, 2))]
+    return (cols[0], cols[-1]) if cols else None
