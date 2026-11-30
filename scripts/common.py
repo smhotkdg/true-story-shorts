@@ -166,7 +166,7 @@ def shot_id(shot):
     return shot.get("id") or shot.get("nasa_id")
 
 
-SOURCE_PREFIX = {"nasa": "", "archive": "ia_", "pexels": "px_", "local": ""}
+SOURCE_PREFIX = {"nasa": "", "archive": "ia_", "commons": "wm_", "pexels": "px_", "local": ""}
 
 
 def shot_key(scene_no, k, shot):

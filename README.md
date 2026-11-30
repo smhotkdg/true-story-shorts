@@ -5,7 +5,7 @@
 - 소재는 주제에 맞게 세 가지 중에서 고른다 (한 편 안에서 섞어도 됨)
   1. **우주 실화** — NASA 영상·사진 (`source: nasa`, 미국 정부 저작물)
   2. **옛날 기록 영상** — Internet Archive의 Prelinger 등 1930~60년대 퍼블릭 도메인 필름 (`source: archive`)
-  3. **감동·반전 실화 + 스톡 영상** — Pexels 무료 스톡 (`source: pexels`, 분위기 컷용)
+  3. **감동·반전 실화 + 분위기 컷** — Wikimedia Commons(`source: commons`, 키 불필요, PD·CC0·CC BY만) 또는 Pexels(API 키 있을 때 `source: pexels`, 없으면 웹에서 받아 `add_local.py`로 등록)
 - 나레이션: Typecast **모건** 캐릭터, 대본 전체를 한 번에 생성 (단어 타임스탬프로 자막 싱크)
 - 포맷: 9:16, 45~60초, "역대급 순간 + 반전 나레이션" 스토리
 
@@ -16,7 +16,8 @@ config.json                 화면 레이아웃·폰트·TTS 설정 (전 에피�
 fonts/                      Pretendard (OFL-1.1)
 scripts/
   tts_typecast.py           episode.json 대본 → audio/narration.wav + timestamps.json
-  fetch.py                  NASA·Internet Archive·Pexels 소재 검색(--search --source)·후보(--candidates)·다운로드 + sources.json
+  fetch.py                  NASA·Internet Archive·Commons·Pexels 소재 검색(--search --source)·후보(--candidates)·다운로드 + sources.json
+  add_local.py              직접 받은 파일을 소재로 등록 (복사 + 출처·라이선스 기록)
   fetch_nasa.py             (fetch.py가 쓰는 NASA 모듈, 단독 실행도 가능)
   scan_video.py             긴 기록 필름을 타임스탬프 프레임 시트로 훑어보기 → 컷 start 고르기
   frames.py                 영상 길이·해상도 확인, 특정 시각 프레임 추출
@@ -39,6 +40,7 @@ python scripts/tts_typecast.py 001-apollo13      # 나레이션 생성
 python scripts/fetch.py 001-apollo13 --candidates        # id 빈 컷의 후보 썸네일 (컷의 source 기준)
 python scripts/fetch.py --search "Apollo 13 mission control" --source nasa --type video
 python scripts/fetch.py --search "1950s family kitchen" --source archive --type video
+python scripts/fetch.py --search "emu running" --source commons --type video     # 키 불필요
 python scripts/fetch.py --search "old man smiling" --source pexels --type video   # .env에 PEXELS_API_KEY
 python scripts/fetch.py 001-apollo13             # 소재 다운로드 + sources.json
 python scripts/scan_video.py 001-apollo13 <nasa_id> --every 4   # 긴 필름 훑어보고 컷 start 고르기
@@ -51,7 +53,7 @@ python scripts/verify.py 001-apollo13            # 검증
 ## 소재 원칙 (꼭 지키기)
 
 1. **퍼블릭 도메인 또는 상업적 이용 가능한 라이선스만** 사용. 스포츠 중계·방송·영화 화면은 쓰지 않는다.
-   - NASA: 일반적으로 퍼블릭 도메인 / Internet Archive: Prelinger·Public Domain Mark·CC0는 그대로, CC BY는 설명란에 출처 표기 필수, 그 외(라이선스 없음 포함)는 사용 금지 / Pexels: Pexels License (출처 표기 불필요, 표기 권장)
+   - NASA: 일반적으로 퍼블릭 도메인 / Internet Archive·Commons: 퍼블릭 도메인·CC0는 그대로, CC BY는 설명란에 출처 표기 필수, BY-SA·NC·ND·GFDL·라이선스 없음은 사용 금지 / Pexels: Pexels License (출처 표기 불필요, 표기 권장)
    - 스톡 영상은 "그 사건의 실제 장면"처럼 보이게 쓰지 않는다 (분위기·재연 느낌의 컷으로만). 실제 사건 장면이 필요하면 기록 영상을 쓴다.
 2. NASA 소재라도 설명에 `©`, `copyright`, 외부 기관 크레딧이 있으면 제외 (`fetch.py`가 자동 경고).
 3. NASA 로고·휘장을 화면의 주인공처럼 쓰지 않는다 (로고는 퍼블릭 도메인이 아님). NASA가 홍보·보증한 것처럼 보이게 하지 않는다.

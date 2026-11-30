@@ -3,8 +3,10 @@
 출처(source):
   nasa     NASA Image and Video Library — 퍼블릭 도메인 (키 불필요)
   archive  Internet Archive — Prelinger 등 퍼블릭 도메인/CC0/CC BY만 허용 (키 불필요)
-  pexels   Pexels 스톡 영상·사진 — 무료 상업 이용 가능 (.env에 PEXELS_API_KEY 필요, pexels.com/api 에서 무료 발급)
-  local    직접 넣은 파일 (assets/<id>.mp4 등) — 출처를 sources.json에 수동 기록
+  commons  Wikimedia Commons — 퍼블릭 도메인·CC0·CC BY만 허용 (BY-SA·NC·ND는 사용 금지) (키 불필요)
+  pexels   Pexels 스톡 영상·사진 — API 사용 시 .env에 PEXELS_API_KEY 필요
+           키가 없으면 pexels.com에서 직접 내려받아 scripts/add_local.py로 등록
+  local    직접 넣은 파일 — scripts/add_local.py로 등록하면 출처까지 기록됨
 
 사용:
   python scripts/fetch.py --search "1950s kitchen" --source archive --type video
@@ -82,6 +84,55 @@ def ia_pick(files, media_type):
     return None
 
 
+# ---------------- Wikimedia Commons ----------------
+WM_API = "https://commons.wikimedia.org/w/api.php"
+WM_UA = {"User-Agent": "true-story-shorts/1.0 (https://github.com/smhotkdg/true-story-shorts)"}
+# 허용: 퍼블릭 도메인, CC0, CC BY(출처 표기). 불허: BY-SA(동일조건), NC, ND, GFDL 등
+WM_OK = re.compile(r"^(public domain|pd\b|pd-|cc0|cc[- ]zero|cc by \d|cc-by-\d|cc by$)", re.I)
+
+
+def _strip_html(x):
+    return re.sub(r"<[^>]+>", "", x or "").strip()
+
+
+def wm_license(ext):
+    lic = (ext.get("LicenseShortName", {}) or {}).get("value", "")
+    ok = bool(WM_OK.search(lic.strip())) and not re.search(r"sa|nc|nd", lic.replace("CC", "").replace("cc", ""), re.I)
+    return lic, ok
+
+
+def wm_query(params):
+    q = urllib.parse.urlencode({"format": "json", "formatversion": "2", **params})
+    return get_json(f"{WM_API}?{q}", WM_UA)
+
+
+def wm_search(query, media_type, n=12):
+    ft = "filetype:video" if media_type == "video" else "filetype:bitmap"
+    data = wm_query({"action": "query", "generator": "search", "gsrsearch": f"{query} {ft}", "gsrnamespace": "6",
+                     "gsrlimit": str(n), "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime",
+                     "iiurlwidth": "320"})
+    out = []
+    for pg in (data.get("query", {}) or {}).get("pages", []):
+        ii = (pg.get("imageinfo") or [{}])[0]
+        ext = ii.get("extmetadata", {}) or {}
+        lic, ok = wm_license(ext)
+        title = pg["title"].split(":", 1)[-1]
+        out.append({"id": title, "title": title, "date": _strip_html((ext.get("DateTimeOriginal") or {}).get("value", ""))[:10],
+                    "center": "Wikimedia Commons / " + _strip_html((ext.get("Artist") or {}).get("value", ""))[:40],
+                    "license": lic or "(라이선스 표기 없음)", "risk": not ok, "thumb": ii.get("thumburl")})
+    return out
+
+
+def wm_item(title):
+    data = wm_query({"action": "query", "titles": f"File:{title}", "prop": "imageinfo",
+                     "iiprop": "url|extmetadata|mime"})
+    pg = data["query"]["pages"][0]
+    ii = (pg.get("imageinfo") or [{}])[0]
+    ext = ii.get("extmetadata", {}) or {}
+    lic, ok = wm_license(ext)
+    return ii.get("url"), ii.get("descriptionurl"), lic, ok, _strip_html((ext.get("Artist") or {}).get("value", ""))
+
+
 # ---------------- Pexels ----------------
 def px_headers():
     load_env()
@@ -123,6 +174,8 @@ def search(source, query, media_type, n=12):
         return ia_search(query, media_type, n)
     if source == "pexels":
         return px_search(query, media_type, n)
+    if source == "commons":
+        return wm_search(query, media_type, n)
     sys.exit(f"[오류] 검색할 수 없는 source: {source}")
 
 
@@ -178,10 +231,20 @@ def fetch_one(ep, source, sid, media_type, key):
             download(link, adir / f"{key}{ext}")
         return {"title": page.rstrip("/").split("/")[-1] if page else sid, "date": "", "credit": f"Pexels / {author}",
                 "url": page, "license": "Pexels License (free to use, no attribution required)", "rights_warning": False}
+    if source == "commons":
+        url, page, lic, ok, artist = wm_item(sid)
+        if not url:
+            sys.exit(f"[오류] commons {sid}: 파일 URL 없음")
+        if not find_asset_file(ep, key):
+            download(url, adir / f"{key}.{url.rsplit('.', 1)[-1].lower()}")
+        by = ok and not re.match(r"(public domain|pd|cc0|cc[- ]zero)", lic, re.I)
+        return {"title": sid, "date": "", "credit": artist or "Wikimedia Commons", "url": page, "license": lic,
+                "attribution_required": by, "rights_warning": not ok}
     if source == "local":
         if not find_asset_file(ep, key):
             sys.exit(f"[오류] local 소재 없음: assets/{key}.* — 직접 넣고 sources.json에 출처를 기록하세요")
-        return {"title": sid, "credit": "(직접 기록 필요)", "license": "(직접 기록 필요)", "rights_warning": True}
+        return {"title": sid, "credit": "(직접 기록 필요 — scripts/add_local.py 사용)", "license": "(직접 기록 필요)",
+                "rights_warning": True}
     sys.exit(f"[오류] 알 수 없는 source: {source}")
 
 
@@ -190,7 +253,7 @@ def main():
     ap.add_argument("episode", nargs="?")
     ap.add_argument("--candidates", action="store_true")
     ap.add_argument("--search")
-    ap.add_argument("--source", default="nasa", choices=["nasa", "archive", "pexels"])
+    ap.add_argument("--source", default="nasa", choices=["nasa", "archive", "commons", "pexels"])
     ap.add_argument("--type", default="video", choices=["video", "image"])
     ap.add_argument("--n", type=int, default=12)
     a = ap.parse_args()

@@ -14,6 +14,7 @@
   | 하고 싶은 것 | 도구 |
   |---|---|
   | 소재 검색·후보 썸네일·다운로드 | `python scripts/fetch.py ...` |
+  | 직접 받은 파일 등록(복사+출처 기록) | `python scripts/add_local.py <ep> <파일> --id ... --url ... --license ...` |
   | 영상 훑어보기(프레임 격자) | `python scripts/scan_video.py <ep> <키|파일> --every 1 --cols 10 --rows 8 --width 192` |
   | 영상 길이·해상도 / 특정 시각 프레임 | `python scripts/frames.py <ep> <키|파일> --info` / `--at 12.5` |
   | 나레이션 | `python scripts/tts_typecast.py <ep>` |
@@ -40,13 +41,15 @@
 
 ## 소재·컷 구성
 - README의 "소재 원칙"을 따른다. 새 소재를 쓰면 `sources.json`에 반드시 기록된다 (`fetch.py`가 자동 기록).
-- 소재 출처는 주제에 맞게 고른다: 우주 실화=NASA(`source: nasa`), 1930~60년대 이야기=Internet Archive 기록 필름(`source: archive`), 감동·반전 실화의 분위기 컷=Pexels 스톡(`source: pexels`). 한 편에서 섞어도 된다.
+- 소재 출처는 주제에 맞게 고른다: 우주 실화=NASA(`source: nasa`), 1930~60년대 이야기=Internet Archive 기록 필름(`source: archive`), 동물·자연·풍경 등 분위기 컷=Wikimedia Commons(`source: commons`, 키 불필요). 한 편에서 섞어도 된다.
+- Pexels는 API 키가 있을 때만 `source: pexels`. 키가 없으면 pexels 컷을 commons로 바꿔 찾고, 정 없으면 사용자에게 pexels.com 수동 다운로드가 필요한 컷 목록을 보고한다 (사용자가 받은 파일은 `python scripts/add_local.py`로 등록 → `source: local`).
+- Commons는 퍼블릭 도메인·CC0·CC BY만 쓴다. **CC BY-SA·NC·ND·GFDL은 쓰지 않는다** (fetch.py가 ⚠로 표시). CC BY는 설명란에 작가·라이선스 표기 필수.
 - 스톡 영상을 실제 사건 장면인 것처럼 쓰지 않는다. 등장인물 얼굴이 클로즈업된 스톡은 실존 인물로 오해되지 않게 뒷모습·손·풍경 위주로 고른다.
 - 장면마다 `shots`(컷 목록)로 구성한다. **영상 컷 위주**로, 컷 하나는 2~4초가 적당하다.
 - **사진은 컷당 최대 2.2초**(`config.json` `max_image_seconds`). 사진이 오래 머무는 지루한 구간을 만들지 않는다. 영상 컷 비율은 50% 이상(`min_video_ratio`).
 - 긴 기록 필름(KSC 필름, NASA 기록 영화 등)은 한 번만 받고, 같은 `nasa_id`를 여러 컷에서 `start`만 바꿔 재사용한다.
   `scripts/scan_video.py <ep> <nasa_id>`로 프레임 시트를 보고 장면에 맞는 순간의 초를 골라 `start`에 넣는다.
-- 새 영상 찾기: `fetch.py --search "검색어" --source nasa|archive|pexels --type video`로 썸네일을 직접 보고 고른다. 권리 경고(⚠)가 붙은 결과는 쓰지 않는다.
+- 새 영상 찾기: `fetch.py --search "검색어" --source nasa|archive|commons|pexels --type video`로 썸네일을 직접 보고 고른다. 권리 경고(⚠)가 붙은 결과는 쓰지 않는다.
 - 컷의 `note`는 의도 설명이다. 의도에 맞는 소재를 찾지 못하면 다른 영상 컷으로 바꾸고, 정 없으면 사진(2.2초 이하)으로 대체한다.
 
 ## 자막 줄바꿈
