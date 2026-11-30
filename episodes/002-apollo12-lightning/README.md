@@ -50,7 +50,9 @@
 여러분이라면 그 순간, 아무도 모르는 한마디를 외칠 수 있었을까요? 🤔
 
 📼 영상 출처: NASA (퍼블릭 도메인)
-(사용한 nasa_id 목록은 sources.json 기준으로 채우기)
+- HQ-197 "Apollo 12: Pinpoint for Science" (1969) — KSC-1969-MH-NAS01-0001-Apollo_12_Pinpoint_for_Science-B_425
+- Apollo 12 crew portraits (1969) — S69-38866 (Conrad), S69-38859 (Bean), S69-38852 (crew)
+https://images.nasa.gov
 
 #아폴로12 #번개 #우주 #NASA #실화 #쇼츠 #실화필름
 ```
