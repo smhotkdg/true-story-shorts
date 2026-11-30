@@ -193,10 +193,36 @@ def find_asset(ep, i):
     sys.exit(f"[오류] 장면 {i} 소재 없음: assets/s{i:02d}.* (fetch_nasa.py 또는 make_dummy.py 먼저)")
 
 
+def detect_crop(src, start, dur):
+    """영상 구간의 검은 테두리(레터/필러박스)를 찾아 (w, h, x, y) 반환. 없으면 None.
+    테두리가 좌우 비대칭이면 콘텐츠가 가로 중앙에서 벗어나므로 잘라낸 뒤 배치한다."""
+    import re
+    import subprocess
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-ss", f"{start:.3f}", "-i", str(src), "-t", f"{min(dur, 8):.3f}",
+                        "-vf", "cropdetect=24:2:0", "-f", "null", "-"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    found = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", r.stderr)
+    if not found:
+        return None
+    # 가장 큰 콘텐츠 영역(모든 프레임을 포함)을 사용해 화면 일부가 잘려 나가지 않게
+    w = max(int(c[0]) for c in found)
+    h = max(int(c[1]) for c in found)
+    x = min(int(c[2]) for c in found)
+    y = min(int(c[3]) for c in found)
+    return (w - w % 2, h - h % 2, x, y)
+
+
 def render_scene(cfg, src, is_video, start, dur, out):
     W, H, fps = cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"]
     L = cfg["layout"]
     iw, ih = video_dims(src)
+    crop = ""
+    if is_video:
+        c = detect_crop(src, start, dur)
+        if c and (c[0] < iw - 4 or c[1] < ih - 4):
+            iw, ih = c[0], c[1]
+            crop = f"crop={c[0]}:{c[1]}:{c[2]}:{c[3]},"
+            print(f"  검은 테두리 제거: crop={c[0]}:{c[1]}:{c[2]}:{c[3]}")
     fw, fh = W, even(W * ih / iw)
     max_h = even(H * L["fg_max_h"])
     if fh > max_h:
@@ -209,7 +235,7 @@ def render_scene(cfg, src, is_video, start, dur, out):
           f"gblur=sigma=40,eq=brightness=-0.22:saturation=0.75")
     if is_video:
         inp = ["-ss", f"{start:.3f}", "-stream_loop", "-1", "-i", src]
-        fg = (f"[0:v]fps={fps},scale={fw}:{fh}:flags=lanczos,setsar=1,split=2[f][b];"
+        fg = (f"[0:v]fps={fps},{crop}scale={fw}:{fh}:flags=lanczos,setsar=1,split=2[f][b];"
               f"[b]{bg}[bg];[bg][f]overlay={x}:{y},format=yuv420p[v]")
     else:
         zmax = 1.08
@@ -220,7 +246,7 @@ def render_scene(cfg, src, is_video, start, dur, out):
               f"split=2[f][b];[b]{bg}[bg];[bg][f]overlay={x}:{y},format=yuv420p[v]")
     run(["ffmpeg", "-y", *inp, "-filter_complex", fg, "-map", "[v]", "-frames:v", frames, "-r", fps,
          "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out])
-    return {"fg": [x, y, fw, fh]}
+    return {"fg": [x, y, fw, fh], "crop": crop.rstrip(",") or None}
 
 
 def main():
