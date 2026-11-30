@@ -256,6 +256,9 @@ def main():
     ep = episode_dir(sys.argv[1])
     episode = load_episode(ep)
     ts = read_json(ep / "audio" / "timestamps.json")
+    if ts.get("model") == "DUMMY" and "--allow-dummy" not in sys.argv:
+        sys.exit("[오류] audio/ 가 make_dummy.py로 만든 가짜 음성입니다. tts_typecast.py로 실제 나레이션을 먼저 생성하세요 "
+                 "(테스트 목적이면 --allow-dummy).")
     wav = ep / "audio" / "narration.wav"
     audio_len = duration(wav)
     total = round(audio_len + cfg["video"]["tail_seconds"], 3)
