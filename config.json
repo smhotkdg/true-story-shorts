@@ -3,7 +3,9 @@
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "tail_seconds": 0.8
+    "tail_seconds": 0.8,
+    "max_image_seconds": 2.2,
+    "min_video_ratio": 0.5
   },
   "layout": {
     "fg_center_y": 0.53,

@@ -13,12 +13,13 @@ config.json                 화면 레이아웃·폰트·TTS 설정 (전 에피�
 fonts/                      Pretendard (OFL-1.1)
 scripts/
   tts_typecast.py           episode.json 대본 → audio/narration.wav + timestamps.json
-  fetch_nasa.py             장면별 NASA 소재 검색·다운로드 + sources.json(출처 기록)
+  fetch_nasa.py             NASA 소재 검색(--search)·후보(--candidates)·다운로드 + sources.json(출처 기록)
+  scan_video.py             긴 기록 필름을 타임스탬프 프레임 시트로 훑어보기 → 컷 start 고르기
   render.py                 장면 합성 → 자막(ASS) → 최종 mp4
   verify.py                 해상도·길이·자막 가로 중앙 정렬 검증 + 콘택트 시트
   make_dummy.py             (테스트용) 가짜 소재·음성으로 파이프라인 점검
 episodes/<번호-주제>/
-  episode.json              장면별 나레이션 + 화면 소재 지정
+  episode.json              장면별 나레이션 + 컷 목록(shots: type, nasa_id, start, note)
   README.md                 대본·콘티·추천 제목·설명 문구
   sources.json              실제 사용한 소재의 출처·라이선스 기록 (커밋 대상)
   assets/ audio/ build/ output/   (생성물, git 제외)
@@ -29,13 +30,15 @@ episodes/<번호-주제>/
 ```bash
 # 0) 준비: Python 3.10+, ffmpeg(PATH), .env에 TYPECAST_API_KEY
 python scripts/tts_typecast.py 001-apollo13      # 나레이션 생성
-python scripts/fetch_nasa.py 001-apollo13 --candidates   # 장면별 후보 목록 확인
+python scripts/fetch_nasa.py 001-apollo13 --candidates   # nasa_id 빈 컷의 후보 썸네일
+python scripts/fetch_nasa.py --search "Apollo 13 mission control" --type video  # 자유 검색
 python scripts/fetch_nasa.py 001-apollo13        # 소재 다운로드 + sources.json
+python scripts/scan_video.py 001-apollo13 <nasa_id> --every 4   # 긴 필름 훑어보고 컷 start 고르기
 python scripts/render.py 001-apollo13            # 렌더
 python scripts/verify.py 001-apollo13            # 검증
 ```
 
-더미 테스트: `python scripts/make_dummy.py 001-apollo13 && python scripts/render.py 001-apollo13 && python scripts/verify.py 001-apollo13`
+더미 테스트: `python scripts/make_dummy.py 001-apollo13 && python scripts/render.py 001-apollo13 --allow-dummy && python scripts/verify.py 001-apollo13` (끝나면 실제 음성·소재로 다시 생성)
 
 ## 소재 원칙 (꼭 지키기)
 

@@ -9,8 +9,8 @@ import sys
 
 from PIL import Image
 
-from common import (ROOT, duration, episode_dir, even, ink_bbox_x, load_config, load_episode, read_json, run,
-                    tokenize, video_dims, write_json)
+from common import (ROOT, VIDEO_EXT, duration, episode_dir, even, find_asset_file, ink_bbox_x, load_config,
+                    load_episode, read_json, run, scene_shots, shot_key, tokenize, video_dims, write_json)
 
 PUNCT_END = (".", ",", "?", "!", "…", "”", '"')
 
@@ -62,24 +62,82 @@ def align_tokens(episode, ts):
     return toks, mode
 
 
+def _ulen(units):
+    toks = [t for u in units for t in u]
+    return sum(len(display(t[0])) for t in toks) + max(0, len(toks) - 1)
+
+
+def _units(seg, max_chars):
+    """의미 단위 묶기: 강조 구절(*...*)은 한 덩어리, 한 글자 낱말(두·세·그·쾅 등)은 뒤 낱말과 한 덩어리."""
+    units = []
+    for tk in seg:
+        if units and tk[1] and units[-1][-1][1] and _ulen([units[-1] + [tk]]) <= max_chars:
+            units[-1].append(tk)
+        else:
+            units.append([tk])
+    merged, i = [], 0
+    while i < len(units):
+        u = units[i]
+        if i + 1 < len(units) and len(display(u[-1][0])) == 1 and _ulen([u + units[i + 1]]) <= max_chars:
+            u = u + units[i + 1]
+            i += 1
+        merged.append(u)
+        i += 1
+    return merged
+
+
+def _balanced(units, max_chars):
+    """units를 k줄로 나눌 때 가장 긴 줄이 최소가 되도록 (줄 길이 고르게)."""
+    n = len(units)
+    best = None
+    for k in range(1, n + 1):
+        # dp[j][m] = units[:j]를 m줄로 나눴을 때 (최대 줄 길이, 제곱합), 분할점
+        INF = (10 ** 9, 10 ** 9)
+        dp = [[INF] * (k + 1) for _ in range(n + 1)]
+        cut = [[0] * (k + 1) for _ in range(n + 1)]
+        dp[0][0] = (0, 0)
+        for j in range(1, n + 1):
+            for m in range(1, min(k, j) + 1):
+                for i in range(m - 1, j):
+                    if dp[i][m - 1] == INF:
+                        continue
+                    ln = _ulen(units[i:j])
+                    if ln > max_chars and j - i > 1:
+                        continue
+                    cand = (max(dp[i][m - 1][0], ln), dp[i][m - 1][1] + ln * ln)
+                    if cand < dp[j][m]:
+                        dp[j][m], cut[j][m] = cand, i
+        if dp[n][k] != INF:
+            lines, j = [], n
+            for m in range(k, 0, -1):
+                i = cut[j][m]
+                lines.append([t for u in units[i:j] for t in u])
+                j = i
+            best = lines[::-1]
+            break
+    return best
+
+
 def build_lines(toks, max_chars):
-    lines, cur = [], []
-
-    def flush():
-        if cur:
-            lines.append(list(cur))
-            cur.clear()
-
-    for i, tk in enumerate(toks):
+    """문장부호·장면 경계로 구간을 나누고, 구간이 길면 의미 단위를 지키며 고르게 나눔."""
+    segs, cur = [], []
+    for tk in toks:
         if cur and cur[-1][4] != tk[4]:
-            flush()
-        length = sum(len(t[0]) for t in cur) + len(cur)
-        if cur and length + len(tk[0]) > max_chars:
-            flush()
+            segs.append(cur)
+            cur = []
         cur.append(tk)
         if tk[0].endswith(PUNCT_END):
-            flush()
-    flush()
+            segs.append(cur)
+            cur = []
+    if cur:
+        segs.append(cur)
+    lines = []
+    for seg in segs:
+        units = _units(seg, max_chars)
+        if _ulen(units) <= max_chars:
+            lines.append([t for u in units for t in u])
+        else:
+            lines.extend(_balanced(units, max_chars))
     return lines
 
 
@@ -185,14 +243,6 @@ def calibrate_centering(cfg, evs, build, rounds=2):
     return evs
 
 
-def find_asset(ep, i):
-    for ext in (".mp4", ".mov", ".webm", ".jpg", ".jpeg", ".png", ".tif"):
-        p = ep / "assets" / f"s{i:02d}{ext}"
-        if p.exists():
-            return p
-    sys.exit(f"[오류] 장면 {i} 소재 없음: assets/s{i:02d}.* (fetch_nasa.py 또는 make_dummy.py 먼저)")
-
-
 def detect_crop(src, start, dur):
     """영상 구간의 검은 테두리(레터/필러박스)를 찾아 (w, h, x, y) 반환. 없으면 None.
     테두리가 좌우 비대칭이면 콘텐츠가 가로 중앙에서 벗어나므로 잘라낸 뒤 배치한다."""
@@ -212,7 +262,23 @@ def detect_crop(src, start, dur):
     return (w - w % 2, h - h % 2, x, y)
 
 
-def render_scene(cfg, src, is_video, start, dur, out):
+MOTIONS = ["zoom_in", "pan_right", "zoom_out", "pan_left"]
+
+
+def image_motion(kind, frames, fw, fh):
+    """사진에 움직임 부여 (줌인·줌아웃·좌우 패닝). 컷마다 번갈아 사용."""
+    z = 1.14
+    p = f"(on/{max(1, frames - 1)})"
+    if kind == "zoom_in":
+        return f"z='1+{z - 1}*{p}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+    if kind == "zoom_out":
+        return f"z='{z}-{z - 1}*{p}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+    if kind == "pan_right":
+        return f"z='{z}':x='(iw-iw/zoom)*{p}':y='ih/2-(ih/zoom/2)'"
+    return f"z='{z}':x='(iw-iw/zoom)*(1-{p})':y='ih/2-(ih/zoom/2)'"
+
+
+def render_shot(cfg, src, is_video, start, dur, out, motion="zoom_in"):
     W, H, fps = cfg["video"]["width"], cfg["video"]["height"], cfg["video"]["fps"]
     L = cfg["layout"]
     iw, ih = video_dims(src)
@@ -222,7 +288,6 @@ def render_scene(cfg, src, is_video, start, dur, out):
         if c and (c[0] < iw - 4 or c[1] < ih - 4):
             iw, ih = c[0], c[1]
             crop = f"crop={c[0]}:{c[1]}:{c[2]}:{c[3]},"
-            print(f"  검은 테두리 제거: crop={c[0]}:{c[1]}:{c[2]}:{c[3]}")
     fw, fh = W, even(W * ih / iw)
     max_h = even(H * L["fg_max_h"])
     if fh > max_h:
@@ -238,15 +303,40 @@ def render_scene(cfg, src, is_video, start, dur, out):
         fg = (f"[0:v]fps={fps},{crop}scale={fw}:{fh}:flags=lanczos,setsar=1,split=2[f][b];"
               f"[b]{bg}[bg];[bg][f]overlay={x}:{y},format=yuv420p[v]")
     else:
-        zmax = 1.08
-        rate = (zmax - 1) / frames
         inp = ["-loop", "1", "-framerate", str(fps), "-i", src]
         fg = (f"[0:v]scale={fw * 3}:{fh * 3}:flags=lanczos,setsar=1,"
-              f"zoompan=z='min(1+{rate:.6f}*on,{zmax})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={fw}x{fh}:fps={fps},"
+              f"zoompan={image_motion(motion, frames, fw, fh)}:d=1:s={fw}x{fh}:fps={fps},"
               f"split=2[f][b];[b]{bg}[bg];[bg][f]overlay={x}:{y},format=yuv420p[v]")
     run(["ffmpeg", "-y", *inp, "-filter_complex", fg, "-map", "[v]", "-frames:v", frames, "-r", fps,
          "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out])
     return {"fg": [x, y, fw, fh], "crop": crop.rstrip(",") or None}
+
+
+def allocate(shots, srcs, frames, fps, max_img):
+    """장면 길이(frames)를 컷에 나눔: dur 지정 컷은 고정, 사진은 max_img초 이하, 남는 시간은 영상 컷이 가져감."""
+    is_vid = [s.suffix.lower() in VIDEO_EXT for s in srcs]
+    fixed = [int(round(sh["dur"] * fps)) if sh.get("dur") else None for sh in shots]
+    free = frames - sum(f for f in fixed if f)
+    flex = [i for i, f in enumerate(fixed) if f is None]
+    out = list(fixed)
+    if flex:
+        cap = int(round(max_img * fps))
+        imgs = [i for i in flex if not is_vid[i]]
+        vids = [i for i in flex if is_vid[i]]
+        if vids:
+            per = free / len(flex)
+            img_each = min(cap, int(per)) if imgs else 0
+            for i in imgs:
+                out[i] = img_each
+            rest = free - img_each * len(imgs)
+            for k, i in enumerate(vids):
+                out[i] = rest // len(vids) + (1 if k < rest % len(vids) else 0)
+        else:
+            for k, i in enumerate(imgs):
+                out[i] = free // len(imgs) + (1 if k < free % len(imgs) else 0)
+    diff = frames - sum(out)
+    out[-1] += diff
+    return [max(1, f) for f in out], is_vid
 
 
 def main():
@@ -267,24 +357,43 @@ def main():
     toks, mode = align_tokens(episode, ts)
     n = len(episode["scenes"])
     starts = [0.0] + [next(t[2] for t in toks if t[4] == si) for si in range(1, n)]
-    ends = starts[1:] + [total]
     # 프레임 단위로 맞춰 누적 오차 방지
     fstarts = [int(round(s * fps)) for s in starts] + [int(round(total * fps))]
 
     build = ep / "build"
     seg_dir = build / "segments"
+    if seg_dir.exists():
+        shutil.rmtree(seg_dir)
     seg_dir.mkdir(parents=True, exist_ok=True)
+    max_img = cfg["video"].get("max_image_seconds", 2.2)
     timeline = []
     concat = []
+    motion_i = 0
     for i, s in enumerate(episode["scenes"], 1):
-        src = find_asset(ep, i)
-        is_video = src.suffix.lower() in (".mp4", ".mov", ".webm")
-        dur = (fstarts[i] - fstarts[i - 1]) / fps
-        out = seg_dir / f"seg{i:02d}.mp4"
-        print(f"[장면 {i}/{n}] {src.name} {dur:.2f}s")
-        info = render_scene(cfg, src, is_video, float(s["visual"].get("start", 0)), dur, out)
-        timeline.append({"scene": i, "start": fstarts[i - 1] / fps, "end": fstarts[i] / fps, "src": src.name, **info})
-        concat.append(f"file 'segments/seg{i:02d}.mp4'")
+        shots = scene_shots(s)
+        srcs = []
+        for k, sh in enumerate(shots, 1):
+            src = find_asset_file(ep, shot_key(i, k, sh))
+            if not src:
+                sys.exit(f"[오류] 장면 {i} 컷 {k} 소재 없음: assets/{shot_key(i, k, sh)}.* (fetch_nasa.py 먼저)")
+            srcs.append(src)
+        scene_frames = fstarts[i] - fstarts[i - 1]
+        alloc, is_vid = allocate(shots, srcs, scene_frames, fps, max_img)
+        print(f"[장면 {i}/{n}] {scene_frames / fps:.2f}s, 컷 {len(shots)}개")
+        t0 = fstarts[i - 1]
+        for k, (sh, src, fr, vid) in enumerate(zip(shots, srcs, alloc, is_vid), 1):
+            out = seg_dir / f"seg{i:02d}_{k:02d}.mp4"
+            motion = MOTIONS[motion_i % len(MOTIONS)]
+            if not vid:
+                motion_i += 1
+            info = render_shot(cfg, src, vid, float(sh.get("start", 0)), fr / fps, out, motion)
+            print(f"   컷 {k}: {'영상' if vid else '사진'} {src.name[:50]} {fr / fps:.2f}s"
+                  + (f" (start {sh.get('start', 0)}s)" if vid else f" ({motion})"))
+            timeline.append({"scene": i, "shot": k, "type": "video" if vid else "image",
+                             "start": t0 / fps, "end": (t0 + fr) / fps, "src": src.name,
+                             "src_start": sh.get("start", 0) if vid else None, **info})
+            t0 += fr
+            concat.append(f"file 'segments/{out.name}'")
     (build / "concat.txt").write_text("\n".join(concat) + "\n", encoding="utf-8")
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "concat.txt", "-c", "copy", "video.mp4"], cwd=build)
 

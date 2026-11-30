@@ -128,3 +128,30 @@ def ink_bbox_x(img, y0, y1, thr=60):
     px = g.load()
     cols = [x for x in range(w) if any(px[x, y] > thr for y in range(0, h, 2))]
     return (cols[0], cols[-1]) if cols else None
+
+
+VIDEO_EXT = (".mp4", ".mov", ".webm")
+ASSET_EXT = VIDEO_EXT + (".jpg", ".jpeg", ".png", ".tif")
+
+
+def scene_shots(scene):
+    """장면의 컷 목록. 예전 형식(visual 하나)도 컷 1개로 취급."""
+    return scene.get("shots") or [scene["visual"]]
+
+
+def safe_name(key):
+    import re
+    return re.sub(r"[^A-Za-z0-9._-]", "_", str(key))
+
+
+def shot_key(scene_no, k, shot):
+    """소재 파일 이름 키: nasa_id가 있으면 nasa_id(같은 필름을 여러 컷에서 재사용), 없으면 sNN_K."""
+    return safe_name(shot.get("nasa_id") or f"s{scene_no:02d}_{k}")
+
+
+def find_asset_file(ep, key):
+    for ext in ASSET_EXT:
+        p = ep / "assets" / f"{key}{ext}"
+        if p.exists():
+            return p
+    return None

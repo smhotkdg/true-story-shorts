@@ -7,84 +7,178 @@
   "scenes": [
     {
       "text": "1970년 4월, 달로 향하던 아폴로 13호에서 갑자기 *쾅* 하는 소리가 울립니다.",
-      "visual": {
-        "type": "video",
-        "query": "Apollo 13 launch",
-        "nasa_id": "KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664",
-        "start": 1173
-      }
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": "KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664",
+          "start": 1173,
+          "note": "발사 순간"
+        },
+        {
+          "type": "video",
+          "nasa_id": "KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664",
+          "start": 1181,
+          "note": "scan_video로 상승 장면 확인 후 start 조정"
+        },
+        {
+          "type": "video",
+          "nasa_id": "KSC-19700411-MH-NAS01-0001-Apollo_13_Launch_Post_Launch_with_Spiro_Agnew_and_Billie_Brandt_B_0664",
+          "start": 1189,
+          "note": "scan_video로 다른 각도 확인 후 start 조정"
+        }
+      ]
     },
     {
       "text": "\"휴스턴, *문제가 생겼다.*\"",
-      "visual": {
-        "type": "image",
-        "query": "Apollo 13 mission control oxygen cell failure",
-        "nasa_id": "S70-34902",
-        "start": 0
-      }
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 13 mission control",
+          "note": "관제실 영상. 없으면 image S70-34902"
+        }
+      ]
     },
     {
       "text": "산소 탱크가 터지면서 우주선의 *산소와 전기*가 빠르게 바닥나기 시작했죠.",
-      "visual": {
-        "type": "image",
-        "query": "Apollo 13 damaged service module",
-        "nasa_id": "7010516",
-        "start": 0
-      }
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 13 service module jettison",
+          "note": "버려지는 기계선 영상(파손 부위)"
+        },
+        {
+          "type": "image",
+          "nasa_id": "AS13-59-8562",
+          "note": "파손된 기계선 사진"
+        }
+      ]
     },
     {
       "text": "세 사람은 작은 달 착륙선으로 피신합니다. 그런데 이곳은 *두 사람이 이틀* 정도 쓰도록 만든 공간이었습니다.",
-      "visual": {
-        "type": "image",
-        "query": "Apollo 13 lunar module",
-        "nasa_id": "AS13-59-8562",
-        "start": 0
-      }
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 13 lunar module onboard",
+          "note": "착륙선 내부 기내 필름"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 13 television transmission",
+          "note": "기내 TV 중계"
+        },
+        {
+          "type": "image",
+          "nasa_id": "as13-59-8484",
+          "note": "착륙선 안의 러벨"
+        }
+      ]
     },
     {
       "text": "진짜 위기는 그다음이었습니다. 숨을 쉴수록 *이산화탄소*가 차오르기 시작한 겁니다.",
-      "visual": {
-        "type": "image",
-        "query": "Apollo 13 Lovell lunar module",
-        "nasa_id": "as13-59-8484",
-        "start": 0
-      }
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 13 onboard crew",
+          "note": "좁은 착륙선 속 승무원"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 13 Houston We've Got a Problem",
+          "note": "NASA 1970 기록 필름에서 위기 장면"
+        }
+      ]
     },
     {
       "text": "여분의 필터는 있었습니다. 문제는 필터는 *네모*인데, 끼울 구멍은 *동그라미*라는 것.",
-      "visual": {
-        "type": "image",
-        "query": "Apollo 13 carbon dioxide mail box",
-        "nasa_id": "as13-62-8929",
-        "start": 0
-      }
+      "shots": [
+        {
+          "type": "image",
+          "nasa_id": "as13-62-8929",
+          "note": "실제 메일박스 필터"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 13 lithium hydroxide canister",
+          "note": "필터 관련 영상"
+        }
+      ]
     },
     {
       "text": "지상의 엔지니어들은 우주선 안에 있는 물건만으로 방법을 찾아야 했습니다. 비닐봉지, 종이 표지, 우주복 호스, 그리고 *덕트 테이프.*",
-      "visual": {
-        "type": "image",
-        "query": "Apollo 13 mail box prototype",
-        "nasa_id": "S70-35013",
-        "start": 0
-      }
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 13 mission control engineers",
+          "note": "지상 엔지니어·관제실 영상"
+        },
+        {
+          "type": "image",
+          "nasa_id": "S70-35013",
+          "note": "슬레이턴이 필터 어댑터 시연"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 13 Houston We've Got a Problem",
+          "note": "기록 필름의 작업 장면"
+        }
+      ]
     },
     {
       "text": "결국 네모를 동그라미에 끼우는 데 성공했고, 나흘 뒤 세 사람은 *무사히 바다에* 내려앉았습니다.",
-      "visual": {
-        "type": "video",
-        "query": "Apollo 13 splashdown",
-        "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
-        "start": 1160
-      }
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
+          "start": 1160,
+          "note": "착수 장면"
+        },
+        {
+          "type": "video",
+          "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
+          "start": 1168,
+          "note": "scan_video로 낙하산·착수 확인 후 start 조정"
+        },
+        {
+          "type": "video",
+          "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
+          "start": 1176,
+          "note": "scan_video로 확인 후 start 조정"
+        }
+      ]
     },
     {
       "text": "여러분이라면 저 상황에서 끝까지 침착할 수 있었을까요?",
-      "visual": {
-        "type": "image",
-        "query": "Apollo 13 crew USS Iwo Jima",
-        "nasa_id": "S70-35606",
-        "start": 0
-      }
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": "KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373",
+          "start": 1190,
+          "note": "scan_video로 회수·승무원 장면 찾아 start 조정"
+        },
+        {
+          "type": "image",
+          "nasa_id": "S70-35606",
+          "note": "이오지마함 위 승무원"
+        }
+      ]
     }
   ]
 }

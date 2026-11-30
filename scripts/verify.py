@@ -75,22 +75,33 @@ def main():
             fails.append(f"{name} 화면 넘침(여백 {min(left, right)}px): {text}")
     print(f"[중앙 정렬] 텍스트 {len(checks)}개 검사, 좌우 여백 최대 차이 {worst}px (허용 {TOL}px)")
 
-    # 3) 영상 소재 가로 중앙
+    # 3) 영상 소재 가로 중앙 + 사진 시간·영상 비율
+    max_img = cfg["video"].get("max_image_seconds", 2.2)
+    min_ratio = cfg["video"].get("min_video_ratio", 0.5)
+    vid_t = 0.0
     for sc in tl["scenes"]:
         x, y, fw, fh = sc["fg"]
+        d = sc["end"] - sc["start"]
         if abs(x - (W - x - fw)) > 1:
-            fails.append(f"장면 {sc['scene']} 영상 중앙 어긋남 x={x}, w={fw}")
-    print(f"[영상 배치] 장면 {len(tl['scenes'])}개 좌우 여백 대칭 확인")
+            fails.append(f"장면 {sc['scene']} 컷 {sc.get('shot', 1)} 영상 중앙 어긋남 x={x}, w={fw}")
+        if sc.get("type") == "image" and d > max_img + 0.1:
+            fails.append(f"장면 {sc['scene']} 컷 {sc.get('shot', 1)} 사진이 {d:.1f}초 (한도 {max_img}초) — 영상 컷 추가 필요")
+        if sc.get("type") == "video":
+            vid_t += d
+    ratio = vid_t / tl["total"]
+    print(f"[영상 배치] 컷 {len(tl['scenes'])}개 좌우 대칭 확인, 영상 컷 비율 {ratio:.0%} (최소 {min_ratio:.0%})")
+    if ratio < min_ratio:
+        fails.append(f"영상 컷 비율 {ratio:.0%} < {min_ratio:.0%} — 사진을 영상 컷으로 교체 필요")
 
     # 4) 콘택트 시트 (장면 중간 프레임)
     for f in chk.glob("scene_*.jpg"):
         f.unlink()
-    for sc in tl["scenes"]:
+    for n_, sc in enumerate(tl["scenes"], 1):
         t = (sc["start"] + sc["end"]) / 2
         run(["ffmpeg", "-y", "-ss", f"{t:.2f}", "-i", final, "-frames:v", "1", "-q:v", "3",
-             chk / f"scene_{sc['scene']:02d}.jpg"])
+             chk / f"scene_{n_:03d}.jpg"])
     thumbs = [Image.open(p).resize((270, 480)) for p in sorted(chk.glob("scene_*.jpg"))]
-    cols = 5
+    cols = 7
     rows = (len(thumbs) + cols - 1) // cols
     sheet = Image.new("RGB", (cols * 270, rows * 480), "white")
     for i, t in enumerate(thumbs):
