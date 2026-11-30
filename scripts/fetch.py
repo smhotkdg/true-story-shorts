@@ -1,0 +1,287 @@
+"""여러 출처에서 소재를 찾고 내려받아 출처를 기록 (NASA · Internet Archive · Pexels).
+
+출처(source):
+  nasa     NASA Image and Video Library — 퍼블릭 도메인 (키 불필요)
+  archive  Internet Archive — Prelinger 등 퍼블릭 도메인/CC0/CC BY만 허용 (키 불필요)
+  pexels   Pexels 스톡 영상·사진 — 무료 상업 이용 가능 (.env에 PEXELS_API_KEY 필요, pexels.com/api 에서 무료 발급)
+  local    직접 넣은 파일 (assets/<id>.mp4 등) — 출처를 sources.json에 수동 기록
+
+사용:
+  python scripts/fetch.py --search "1950s kitchen" --source archive --type video
+  python scripts/fetch.py --search "old man smiling" --source pexels --type video
+  python scripts/fetch.py <ep> --candidates     # id가 빈 컷의 후보 + 썸네일 (컷의 source 기준)
+  python scripts/fetch.py <ep>                  # 모든 컷 소재 다운로드 + sources.json
+
+episode.json 컷 예: {"source": "archive", "type": "video", "id": "Duck_and_Cover", "start": 30, "query": "...", "note": "..."}
+                    (NASA 컷은 예전처럼 "nasa_id"를 써도 됨)
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+
+from common import (ROOT, episode_dir, find_asset_file, load_env, load_episode, read_json, safe_name, scene_shots,
+                    shot_id, shot_key, shot_source, write_json)
+import fetch_nasa as nasa
+
+UA = {"User-Agent": "true-story-shorts/1.0"}
+RISK = nasa.RISK
+IA_OK = re.compile(r"publicdomain|/zero/|cc0|/licenses/by/", re.I)  # PD, PD mark, CC0, CC BY(출처 표기)
+
+
+def get_json(url, headers=None):
+    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+download = nasa.download
+
+
+# ---------------- Internet Archive ----------------
+def ia_search(query, media_type, n=12):
+    mt = "movies" if media_type == "video" else "image"
+    q = f"({query}) AND mediatype:{mt} AND (licenseurl:*publicdomain* OR licenseurl:*zero* OR licenseurl:*licenses/by/* OR collection:prelinger)"
+    params = urllib.parse.urlencode([("q", q), ("rows", str(n)), ("output", "json"),
+                                     ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "year"),
+                                     ("fl[]", "licenseurl"), ("fl[]", "collection")])
+    docs = get_json(f"https://archive.org/advancedsearch.php?{params}")["response"]["docs"]
+    out = []
+    for d in docs:
+        lic = d.get("licenseurl") or ""
+        out.append({"id": d["identifier"], "title": str(d.get("title", "")), "date": str(d.get("year", "")),
+                    "center": "Internet Archive", "license": lic or "(라이선스 표기 없음)",
+                    "risk": not IA_OK.search(lic) and "prelinger" not in str(d.get("collection", "")),
+                    "thumb": f"https://archive.org/services/img/{d['identifier']}"})
+    return out
+
+
+def ia_meta(identifier):
+    m = get_json(f"https://archive.org/metadata/{urllib.parse.quote(identifier)}")
+    return m.get("metadata", {}), m.get("files", [])
+
+
+def ia_pick(files, media_type):
+    if media_type == "video":
+        order = ["h.264 HD", "h.264", "MPEG4", "512Kb MPEG4"]
+        cands = [f for f in files if f.get("name", "").lower().endswith(".mp4")]
+        for fmt in order:
+            hit = [f for f in cands if f.get("format") == fmt]
+            if hit:
+                return max(hit, key=lambda f: int(f.get("size", 0) or 0))["name"]
+        if cands:
+            return cands[0]["name"]
+    else:
+        cands = [f for f in files if f.get("name", "").lower().endswith((".jpg", ".jpeg", ".png"))
+                 and "thumb" not in f.get("name", "").lower()]
+        if cands:
+            return max(cands, key=lambda f: int(f.get("size", 0) or 0))["name"]
+    return None
+
+
+# ---------------- Pexels ----------------
+def px_headers():
+    load_env()
+    key = os.environ.get("PEXELS_API_KEY")
+    if not key:
+        sys.exit("[오류] .env에 PEXELS_API_KEY가 없습니다 (pexels.com/api 에서 무료 발급).")
+    return {"Authorization": key}
+
+
+def px_search(query, media_type, n=12):
+    q = urllib.parse.urlencode({"query": query, "per_page": n})
+    if media_type == "video":
+        items = get_json(f"https://api.pexels.com/videos/search?{q}", px_headers()).get("videos", [])
+        return [{"id": str(v["id"]), "title": v.get("url", "").rstrip("/").split("/")[-1], "date": f"{v.get('duration', '')}s",
+                 "center": f"Pexels / {v.get('user', {}).get('name', '')}", "license": "Pexels License",
+                 "risk": False, "thumb": v.get("image")} for v in items]
+    items = get_json(f"https://api.pexels.com/v1/search?{q}", px_headers()).get("photos", [])
+    return [{"id": str(p["id"]), "title": p.get("alt") or p.get("url", ""), "date": "",
+             "center": f"Pexels / {p.get('photographer', '')}", "license": "Pexels License", "risk": False,
+             "thumb": p.get("src", {}).get("medium")} for p in items]
+
+
+def px_item(pid, media_type):
+    if media_type == "video":
+        v = get_json(f"https://api.pexels.com/videos/videos/{pid}", px_headers())
+        files = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("width")]
+        files = [f for f in files if f["width"] <= 2160] or files
+        best = max(files, key=lambda f: f["width"] * f["height"])
+        return best["link"], ".mp4", v.get("url"), v.get("user", {}).get("name", "")
+    p = get_json(f"https://api.pexels.com/v1/photos/{pid}", px_headers())
+    return p["src"]["original"], ".jpg", p.get("url"), p.get("photographer", "")
+
+
+# ---------------- 공통 ----------------
+def search(source, query, media_type, n=12):
+    if source == "nasa":
+        return [{**c, "id": c["nasa_id"]} for c in nasa.search(query, media_type, n)]
+    if source == "archive":
+        return ia_search(query, media_type, n)
+    if source == "pexels":
+        return px_search(query, media_type, n)
+    sys.exit(f"[오류] 검색할 수 없는 source: {source}")
+
+
+def write_candidates(md, thumb_dir, header, results, prefix):
+    thumb_dir.mkdir(parents=True, exist_ok=True)
+    lines = [header]
+    for k, c in enumerate(results, 1):
+        tname = f"{prefix}_c{k:02d}.jpg"
+        if c.get("thumb"):
+            try:
+                download(c["thumb"], thumb_dir / tname)
+            except Exception:
+                tname = "(썸네일 실패)"
+        flag = " ⚠권리확인(사용 금지)" if c["risk"] else ""
+        lic = f" [{c['license']}]" if c.get("license") else ""
+        lines.append(f"- c{k:02d} `{c['id']}` {c['title']} ({c['date']}, {c['center']}){lic}{flag} — {tname}")
+    with open(md, "a", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n\n")
+
+
+def fetch_one(ep, source, sid, media_type, key):
+    """다운로드 + 출처 기록 dict 반환."""
+    adir = ep / "assets"
+    if source == "nasa":
+        d = nasa.meta(sid)
+        text = " ".join(str(d.get(k, "")) for k in ("description", "photographer", "secondary_creator"))
+        warn = bool(RISK.search(text))
+        if not find_asset_file(ep, key):
+            url = nasa.pick_file(sid, media_type)
+            download(url, adir / f"{key}.{url.rsplit('.', 1)[-1].lower()}")
+        return {"title": d.get("title"), "date": d.get("date_created"), "credit": text.strip()[:300] if warn else "NASA",
+                "url": f"https://images.nasa.gov/details/{urllib.parse.quote(sid)}",
+                "license": "NASA media — generally not subject to U.S. copyright", "rights_warning": warn}
+    if source == "archive":
+        md, files = ia_meta(sid)
+        lic = md.get("licenseurl", "")
+        coll = md.get("collection", "")
+        ok = bool(IA_OK.search(lic)) or "prelinger" in str(coll)
+        if not find_asset_file(ep, key):
+            name = ia_pick(files, media_type)
+            if not name:
+                sys.exit(f"[오류] archive {sid}: 받을 파일 없음")
+            download(f"https://archive.org/download/{urllib.parse.quote(sid)}/{urllib.parse.quote(name)}",
+                     adir / f"{key}.{name.rsplit('.', 1)[-1].lower()}")
+        by = "/licenses/by/" in lic
+        return {"title": md.get("title"), "date": md.get("date") or md.get("year"),
+                "credit": md.get("creator", "") if by else "Internet Archive",
+                "url": f"https://archive.org/details/{sid}", "license": lic or "Prelinger Archives (public domain)",
+                "attribution_required": by, "rights_warning": not ok}
+    if source == "pexels":
+        link, ext, page, author = px_item(sid, media_type)
+        if not find_asset_file(ep, key):
+            download(link, adir / f"{key}{ext}")
+        return {"title": page.rstrip("/").split("/")[-1] if page else sid, "date": "", "credit": f"Pexels / {author}",
+                "url": page, "license": "Pexels License (free to use, no attribution required)", "rights_warning": False}
+    if source == "local":
+        if not find_asset_file(ep, key):
+            sys.exit(f"[오류] local 소재 없음: assets/{key}.* — 직접 넣고 sources.json에 출처를 기록하세요")
+        return {"title": sid, "credit": "(직접 기록 필요)", "license": "(직접 기록 필요)", "rights_warning": True}
+    sys.exit(f"[오류] 알 수 없는 source: {source}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("episode", nargs="?")
+    ap.add_argument("--candidates", action="store_true")
+    ap.add_argument("--search")
+    ap.add_argument("--source", default="nasa", choices=["nasa", "archive", "pexels"])
+    ap.add_argument("--type", default="video", choices=["video", "image"])
+    ap.add_argument("--n", type=int, default=12)
+    a = ap.parse_args()
+
+    if a.search:
+        out_dir = (episode_dir(a.episode) / "build" if a.episode else ROOT / "build") / "search"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        slug = safe_name(f"{a.source}_{a.search}")[:50]
+        md = out_dir / f"{slug}_{a.type}.md"
+        md.write_text("", encoding="utf-8")
+        res = search(a.source, a.search, a.type, a.n)
+        write_candidates(md, out_dir, f"# [{a.source}] {a.search} ({a.type}) — {len(res)}건\n", res, f"{slug}_{a.type}")
+        print(md.read_text(encoding="utf-8"))
+        print(f"[썸네일] {out_dir}")
+        return
+
+    if not a.episode:
+        sys.exit("에피소드를 지정하세요")
+    ep = episode_dir(a.episode)
+    episode = load_episode(ep)
+
+    if a.candidates:
+        cdir = ep / "build" / "candidates"
+        cdir.mkdir(parents=True, exist_ok=True)
+        md = cdir / "candidates.md"
+        md.write_text(f"# {ep.name} 컷 후보 (id가 빈 컷만)\n\n", encoding="utf-8")
+        cnt = 0
+        for i, s in enumerate(episode["scenes"], 1):
+            for k, sh in enumerate(scene_shots(s), 1):
+                if shot_id(sh):
+                    continue
+                cnt += 1
+                src = shot_source(sh)
+                res = search(src, sh["query"], sh["type"], a.n)
+                write_candidates(md, cdir, f"## 장면 {i} 컷 {k} [{src}/{sh['type']}] — 검색어: {sh['query']}\n"
+                                           f"> {s['text']}\n> 의도: {sh.get('note', '')}\n", res, f"s{i:02d}_{k}")
+        print(f"[후보] 빈 컷 {cnt}개 → {md}")
+        return
+
+    (ep / "assets").mkdir(exist_ok=True)
+    src_path = ep / "sources.json"
+    old = read_json(src_path) if src_path.exists() else []
+    known = {}
+    for s in old:
+        sid = s.get("id") or s.get("nasa_id")
+        if sid:
+            known[(s.get("source", "nasa"), sid)] = s
+
+    changed, used = False, {}
+    for i, s in enumerate(episode["scenes"], 1):
+        if "visual" in s and "shots" not in s:
+            s["shots"] = [s.pop("visual")]
+            changed = True
+        for k, sh in enumerate(scene_shots(s), 1):
+            src = shot_source(sh)
+            if not shot_id(sh):
+                if src == "local":
+                    sys.exit(f"[오류] 장면 {i} 컷 {k}: local 컷은 id(파일 이름)가 필요합니다")
+                found = [c for c in search(src, sh["query"], sh["type"]) if not c["risk"]]
+                if not found:
+                    sys.exit(f"[오류] 장면 {i} 컷 {k}: [{src}] '{sh['query']}' 결과 없음 — 검색어를 바꾸세요")
+                if src == "nasa":
+                    sh["nasa_id"] = found[0]["id"]
+                else:
+                    sh["id"] = found[0]["id"]
+                changed = True
+                print(f"  (장면 {i} 컷 {k}: id 미지정 → [{src}] 1순위 {found[0]['id']} 자동 선택)")
+            u = used.setdefault((src, shot_id(sh)), {"type": sh["type"], "key": shot_key(i, k, sh), "shots": []})
+            u["shots"].append(f"{i}-{k}")
+    if changed:
+        write_json(ep / "episode.json", episode)
+
+    final = []
+    for (src, sid), u in used.items():
+        have = find_asset_file(ep, u["key"])
+        print(f"[{'있음' if have else '다운로드'}] [{src}] {sid}")
+        prev = known.get((src, sid))
+        info = prev if (prev and "license" in prev and have) else fetch_one(ep, src, sid, u["type"], u["key"])
+        entry = {"source": src, "id": sid, **{k: v for k, v in info.items() if k not in ("source", "id", "scene")}}
+        if src == "nasa":
+            entry["nasa_id"] = sid
+        entry["used_in"] = u["shots"]
+        final.append(entry)
+    write_json(src_path, final)
+    bad = [f"[{e['source']}] {e['id']}" for e in final if e.get("rights_warning")]
+    by = [f"{e['id']} ({e.get('credit')})" for e in final if e.get("attribution_required")]
+    print(f"[완료] 소재 {len(final)}개 → sources.json")
+    if by:
+        print("  · 출처 표기 필수(CC BY):", ", ".join(by))
+    print("  ⚠ 권리 확인 필요: " + ", ".join(bad) if bad else "  권리 경고 없음")
+
+
+if __name__ == "__main__":
+    main()

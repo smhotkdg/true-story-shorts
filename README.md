@@ -1,8 +1,11 @@
 # true-story-shorts
 
-해외의 **저작권 걱정 없는 실제 기록 영상**에 한국어 나레이션을 입혀 만드는 실화 스토리 쇼츠.
+해외의 **저작권 걱정 없는 영상**에 한국어 나레이션을 입혀 만드는 실화 스토리 쇼츠 (채널: 실화필름).
 
-- 소재: NASA 영상·사진 (미국 정부 저작물, 일반적으로 저작권 대상 아님) → 이후 Prelinger Archives 등 퍼블릭 도메인 기록 영상으로 확장
+- 소재는 주제에 맞게 세 가지 중에서 고른다 (한 편 안에서 섞어도 됨)
+  1. **우주 실화** — NASA 영상·사진 (`source: nasa`, 미국 정부 저작물)
+  2. **옛날 기록 영상** — Internet Archive의 Prelinger 등 1930~60년대 퍼블릭 도메인 필름 (`source: archive`)
+  3. **감동·반전 실화 + 스톡 영상** — Pexels 무료 스톡 (`source: pexels`, 분위기 컷용)
 - 나레이션: Typecast **모건** 캐릭터, 대본 전체를 한 번에 생성 (단어 타임스탬프로 자막 싱크)
 - 포맷: 9:16, 45~60초, "역대급 순간 + 반전 나레이션" 스토리
 
@@ -13,7 +16,8 @@ config.json                 화면 레이아웃·폰트·TTS 설정 (전 에피�
 fonts/                      Pretendard (OFL-1.1)
 scripts/
   tts_typecast.py           episode.json 대본 → audio/narration.wav + timestamps.json
-  fetch_nasa.py             NASA 소재 검색(--search)·후보(--candidates)·다운로드 + sources.json(출처 기록)
+  fetch.py                  NASA·Internet Archive·Pexels 소재 검색(--search --source)·후보(--candidates)·다운로드 + sources.json
+  fetch_nasa.py             (fetch.py가 쓰는 NASA 모듈, 단독 실행도 가능)
   scan_video.py             긴 기록 필름을 타임스탬프 프레임 시트로 훑어보기 → 컷 start 고르기
   render.py                 장면 합성 → 자막(ASS) → 최종 mp4
   verify.py                 해상도·길이·자막 가로 중앙 정렬 검증 + 콘택트 시트
@@ -30,9 +34,11 @@ episodes/<번호-주제>/
 ```bash
 # 0) 준비: Python 3.10+, ffmpeg(PATH), .env에 TYPECAST_API_KEY
 python scripts/tts_typecast.py 001-apollo13      # 나레이션 생성
-python scripts/fetch_nasa.py 001-apollo13 --candidates   # nasa_id 빈 컷의 후보 썸네일
-python scripts/fetch_nasa.py --search "Apollo 13 mission control" --type video  # 자유 검색
-python scripts/fetch_nasa.py 001-apollo13        # 소재 다운로드 + sources.json
+python scripts/fetch.py 001-apollo13 --candidates        # id 빈 컷의 후보 썸네일 (컷의 source 기준)
+python scripts/fetch.py --search "Apollo 13 mission control" --source nasa --type video
+python scripts/fetch.py --search "1950s family kitchen" --source archive --type video
+python scripts/fetch.py --search "old man smiling" --source pexels --type video   # .env에 PEXELS_API_KEY
+python scripts/fetch.py 001-apollo13             # 소재 다운로드 + sources.json
 python scripts/scan_video.py 001-apollo13 <nasa_id> --every 4   # 긴 필름 훑어보고 컷 start 고르기
 python scripts/render.py 001-apollo13            # 렌더
 python scripts/verify.py 001-apollo13            # 검증
@@ -43,8 +49,10 @@ python scripts/verify.py 001-apollo13            # 검증
 ## 소재 원칙 (꼭 지키기)
 
 1. **퍼블릭 도메인 또는 상업적 이용 가능한 라이선스만** 사용. 스포츠 중계·방송·영화 화면은 쓰지 않는다.
-2. NASA 소재라도 설명에 `©`, `copyright`, 외부 기관 크레딧이 있으면 제외 (`fetch_nasa.py`가 자동 경고).
+   - NASA: 일반적으로 퍼블릭 도메인 / Internet Archive: Prelinger·Public Domain Mark·CC0는 그대로, CC BY는 설명란에 출처 표기 필수, 그 외(라이선스 없음 포함)는 사용 금지 / Pexels: Pexels License (출처 표기 불필요, 표기 권장)
+   - 스톡 영상은 "그 사건의 실제 장면"처럼 보이게 쓰지 않는다 (분위기·재연 느낌의 컷으로만). 실제 사건 장면이 필요하면 기록 영상을 쓴다.
+2. NASA 소재라도 설명에 `©`, `copyright`, 외부 기관 크레딧이 있으면 제외 (`fetch.py`가 자동 경고).
 3. NASA 로고·휘장을 화면의 주인공처럼 쓰지 않는다 (로고는 퍼블릭 도메인이 아님). NASA가 홍보·보증한 것처럼 보이게 하지 않는다.
 4. 원본 영상의 소리는 쓰지 않는다 (음악이 섞여 있을 수 있음). 나레이션만 사용.
 5. 대본은 직접 쓴 해설이 중심 — 다른 영상·기사 문장을 번역해 읽지 않는다 (유튜브 재사용·양산형 콘텐츠 정책).
-6. 업로드 설명란에 출처 표기: `영상 출처: NASA (퍼블릭 도메인)` + `sources.json`의 nasa_id 목록.
+6. 업로드 설명란에 출처 표기: `sources.json`의 source별 목록 (NASA·Internet Archive·Pexels).

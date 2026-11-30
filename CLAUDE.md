@@ -23,12 +23,14 @@
 - 사실관계는 NASA 등 1차 출처로 확인된 내용만.
 
 ## 소재·컷 구성
-- README의 "소재 원칙"을 따른다. 새 소재를 쓰면 `sources.json`에 반드시 기록된다 (`fetch_nasa.py`가 자동 기록).
+- README의 "소재 원칙"을 따른다. 새 소재를 쓰면 `sources.json`에 반드시 기록된다 (`fetch.py`가 자동 기록).
+- 소재 출처는 주제에 맞게 고른다: 우주 실화=NASA(`source: nasa`), 1930~60년대 이야기=Internet Archive 기록 필름(`source: archive`), 감동·반전 실화의 분위기 컷=Pexels 스톡(`source: pexels`). 한 편에서 섞어도 된다.
+- 스톡 영상을 실제 사건 장면인 것처럼 쓰지 않는다. 등장인물 얼굴이 클로즈업된 스톡은 실존 인물로 오해되지 않게 뒷모습·손·풍경 위주로 고른다.
 - 장면마다 `shots`(컷 목록)로 구성한다. **영상 컷 위주**로, 컷 하나는 2~4초가 적당하다.
 - **사진은 컷당 최대 2.2초**(`config.json` `max_image_seconds`). 사진이 오래 머무는 지루한 구간을 만들지 않는다. 영상 컷 비율은 50% 이상(`min_video_ratio`).
 - 긴 기록 필름(KSC 필름, NASA 기록 영화 등)은 한 번만 받고, 같은 `nasa_id`를 여러 컷에서 `start`만 바꿔 재사용한다.
   `scripts/scan_video.py <ep> <nasa_id>`로 프레임 시트를 보고 장면에 맞는 순간의 초를 골라 `start`에 넣는다.
-- 새 영상 찾기: `fetch_nasa.py --search "검색어" --type video`로 썸네일을 직접 보고 고른다. 권리 경고(⚠)가 붙은 결과는 쓰지 않는다.
+- 새 영상 찾기: `fetch.py --search "검색어" --source nasa|archive|pexels --type video`로 썸네일을 직접 보고 고른다. 권리 경고(⚠)가 붙은 결과는 쓰지 않는다.
 - 컷의 `note`는 의도 설명이다. 의도에 맞는 소재를 찾지 못하면 다른 영상 컷으로 바꾸고, 정 없으면 사진(2.2초 이하)으로 대체한다.
 
 ## 자막 줄바꿈

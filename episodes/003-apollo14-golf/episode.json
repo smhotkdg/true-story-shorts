@@ -1,0 +1,200 @@
+{
+  "id": "003-apollo14-golf",
+  "title_lines": [
+    "달에서 골프 친 우주비행사",
+    "진짜 비거리는?"
+  ],
+  "scenes": [
+    {
+      "text": "1971년, 달로 가는 우주비행사가 *양말 속에* 수상한 물건을 숨겨 갑니다.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 suit up",
+          "note": "우주복 입는 승무원"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 launch",
+          "note": "발사 장면"
+        }
+      ]
+    },
+    {
+      "text": "바로 골프채 머리 하나와, *골프공 두 개.*",
+      "shots": [
+        {
+          "type": "image",
+          "nasa_id": null,
+          "query": "Apollo 14 Alan Shepard",
+          "note": "앨런 셰퍼드 사진"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 lunar surface",
+          "note": "달 표면에 선 승무원"
+        }
+      ]
+    },
+    {
+      "text": "달 표면 작업이 끝나 갈 무렵, 선장 앨런 셰퍼드가 흙 채집용 손잡이에 그걸 *철컥* 끼웁니다.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 EVA",
+          "note": "월면 작업 TV 중계 화면"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 EVA",
+          "note": "손잡이·도구 다루는 장면 (같은 필름 다른 순간)"
+        }
+      ]
+    },
+    {
+      "text": "그리고 생방송 카메라 앞에서 한마디. \"휴스턴, 이건 *진짜 [6번|육번] 아이언*이야.\"",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 golf",
+          "note": "골프채 들고 선 셰퍼드 (TV 중계)"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 mission control",
+          "note": "웃는 관제실"
+        }
+      ]
+    },
+    {
+      "text": "첫 번째 샷. 공보다 *흙이 더 많이* 날아갑니다.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 golf",
+          "note": "첫 번째 스윙"
+        }
+      ]
+    },
+    {
+      "text": "두 번째 샷! 셰퍼드가 외칩니다. \"*몇 마일은* 날아갔어!\"",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 golf",
+          "note": "두 번째 스윙"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 lunar surface",
+          "note": "멀리 펼쳐진 달 지평선"
+        }
+      ]
+    },
+    {
+      "text": "그렇게 이 샷은, 50년 동안 *전설*로 남았죠.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 splashdown",
+          "note": "귀환·착수"
+        },
+        {
+          "type": "image",
+          "nasa_id": null,
+          "query": "Apollo 14 crew",
+          "note": "승무원 3인"
+        }
+      ]
+    },
+    {
+      "text": "그런데 2021년, 한 사진 분석가가 당시 사진과 영상을 정밀하게 다시 살펴봤습니다.",
+      "shots": [
+        {
+          "type": "image",
+          "nasa_id": null,
+          "query": "Apollo 14 landing site LRO",
+          "note": "달 궤도선이 찍은 아폴로 14호 착륙 지점"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 lunar module liftoff",
+          "note": "달 이륙 장면 (공이 찍힌 영상)"
+        }
+      ]
+    },
+    {
+      "text": "실제 비거리는… 고작 *37미터* 정도.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 golf",
+          "note": "공을 바라보는 셰퍼드"
+        }
+      ]
+    },
+    {
+      "text": "하지만 두꺼운 우주복 때문에 *한 손으로* 휘두른 샷이었으니, 맞힌 것만으로도 대단하죠.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 EVA",
+          "note": "뻣뻣한 우주복으로 움직이는 모습"
+        },
+        {
+          "type": "image",
+          "nasa_id": null,
+          "query": "Apollo 14 Shepard lunar surface",
+          "note": "월면 위 셰퍼드 사진"
+        }
+      ]
+    },
+    {
+      "text": "여러분이라면 달에 딱 하나만 몰래 가져갈 수 있다면, 뭘 챙기시겠어요?",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 Earth view",
+          "note": "달에서 본 지구 또는 우주선 창밖"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 14 lunar surface",
+          "note": "월면 전경"
+        }
+      ]
+    }
+  ]
+}
