@@ -17,7 +17,7 @@
     "sub_font": "Pretendard ExtraBold",
     "sub_size": 74,
     "sub_y": 0.45,
-    "sub_max_chars": 12,
+    "sub_max_chars": 13,
     "outline": 7,
     "highlight_color": "#FFD400"
   },

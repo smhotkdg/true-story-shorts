@@ -86,16 +86,47 @@ def _units(seg, max_chars):
     return merged
 
 
+BOUND = ("만에", "만", "수", "것", "것이", "것을", "때", "때문에", "데", "적", "줄", "뿐", "듯", "채", "중", "동안")
+DETERMINER = ("무슨", "어느", "어떤", "이런", "그런", "저런", "모든", "어디", "아무", "몇", "그", "이", "저", "한", "두", "세", "네")
+WEAK_END = ("던", "는", "은", "의", "한", "운", "될", "할", "인")
+
+
+def break_penalty(a, b):
+    """a 낱말 뒤에서 줄을 바꿀 때의 어색함 점수 (클수록 피함)."""
+    a, b = display(a[0]).strip('"'), display(b[0]).strip('"')
+    if not a or not b:
+        return 0
+    if b in BOUND or b.rstrip("!?") in BOUND:
+        return 10                      # 36초 / 만에, 할 / 수
+    if a in DETERMINER:
+        return 10                      # 무슨 / 말인지, 어디 / 있는지
+    if b[0].isdigit() and not a[-1].isdigit():
+        return 10                      # 아폴로 / 12호가
+    if b in ("할", "될", "갈", "볼", "올", "줄", "수", "적", "것", "뿐", "듯"):
+        return 10                      # 포기해야 / 할 상황
+    if a.endswith(WEAK_END):
+        return 2                       # 향하던 / 아폴로, 우주선의 / 산소와
+    return 0
+
+
+def _line_cost(ln):
+    return 4 if ln <= 2 else (1 if ln == 3 else 0)   # 한두 글자만 남는 줄 피하기
+
+
 def _balanced(units, max_chars):
-    """units를 k줄로 나눌 때 가장 긴 줄이 최소가 되도록 (줄 길이 고르게)."""
+    """units를 여러 줄로 나눔. 점수 = 어색한 끊김 + 짧은 줄 + 줄 수 증가, 같으면 가장 긴 줄·길이 고르기."""
     n = len(units)
-    best = None
+    INF = (10 ** 9, 10 ** 9, 10 ** 9)
+
+    def pen(i):  # units[i] 앞에서 끊을 때
+        return break_penalty(units[i - 1][-1], units[i][0]) if i > 0 else 0
+
+    results = []
+    kmin = None
     for k in range(1, n + 1):
-        # dp[j][m] = units[:j]를 m줄로 나눴을 때 (최대 줄 길이, 제곱합), 분할점
-        INF = (10 ** 9, 10 ** 9)
         dp = [[INF] * (k + 1) for _ in range(n + 1)]
         cut = [[0] * (k + 1) for _ in range(n + 1)]
-        dp[0][0] = (0, 0)
+        dp[0][0] = (0, 0, 0)
         for j in range(1, n + 1):
             for m in range(1, min(k, j) + 1):
                 for i in range(m - 1, j):
@@ -104,18 +135,23 @@ def _balanced(units, max_chars):
                     ln = _ulen(units[i:j])
                     if ln > max_chars and j - i > 1:
                         continue
-                    cand = (max(dp[i][m - 1][0], ln), dp[i][m - 1][1] + ln * ln)
+                    p0, mx, sq = dp[i][m - 1]
+                    cand = (p0 + pen(i) + _line_cost(ln), max(mx, ln), sq + ln * ln)
                     if cand < dp[j][m]:
                         dp[j][m], cut[j][m] = cand, i
-        if dp[n][k] != INF:
-            lines, j = [], n
-            for m in range(k, 0, -1):
-                i = cut[j][m]
-                lines.append([t for u in units[i:j] for t in u])
-                j = i
-            best = lines[::-1]
+        if dp[n][k] == INF:
+            continue
+        kmin = kmin or k
+        lines, j = [], n
+        for m in range(k, 0, -1):
+            i = cut[j][m]
+            lines.append([t for u in units[i:j] for t in u])
+            j = i
+        p0, mx, sq = dp[n][k]
+        results.append(((p0 + 4 * (k - kmin), mx, sq), lines[::-1]))
+        if k >= kmin + 2:
             break
-    return best
+    return min(results, key=lambda r: r[0])[1]
 
 
 def build_lines(toks, max_chars):

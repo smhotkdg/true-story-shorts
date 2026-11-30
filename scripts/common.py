@@ -55,8 +55,21 @@ def write_json(path, data):
     Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def tokenize(text):
+_VARIANT = None
+
+
+def variant(text, mode="show"):
+    """[표시|발음] 표기: 자막(show)에는 앞쪽, TTS(say)에는 뒤쪽을 사용. 예: [SCE를|에스씨이를]
+    두 쪽의 띄어쓰기 개수는 같아야 함 (자막·음성 단어 싱크 유지)."""
+    import re
+    global _VARIANT
+    _VARIANT = _VARIANT or re.compile(r"\[([^\[\]|]+)\|([^\[\]|]+)\]")
+    return _VARIANT.sub(lambda m: m.group(1) if mode == "show" else m.group(2), text)
+
+
+def tokenize(text, mode="show"):
     """공백 기준 토큰화. *강조* 표시를 떼고 (토큰, 강조여부) 목록 반환."""
+    text = variant(text, mode)
     toks, cur, cur_e, flag = [], "", False, False
     for ch in text:
         if ch == "*":
@@ -74,12 +87,13 @@ def tokenize(text):
     return toks
 
 
-def plain(text):
-    return " ".join(t for t, _ in tokenize(text))
+def plain(text, mode="say"):
+    return " ".join(t for t, _ in tokenize(text, mode))
 
 
 def narration_text(episode):
-    return " ".join(plain(s["text"]) for s in episode["scenes"])
+    """TTS에 보낼 대본 (강조 표시 제거, [표시|발음]은 발음 쪽)."""
+    return " ".join(plain(s["text"], "say") for s in episode["scenes"])
 
 
 def run(cmd, cwd=None, quiet=True):

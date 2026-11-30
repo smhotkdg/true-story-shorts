@@ -1,0 +1,194 @@
+{
+  "id": "002-apollo12-lightning",
+  "title_lines": [
+    "번개를 두 번 맞은 로켓이",
+    "달까지 간 방법"
+  ],
+  "scenes": [
+    {
+      "text": "1969년 11월, 달로 향하던 아폴로 12호가 발사 36초 만에 *번개*를 맞습니다.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 12 launch",
+          "note": "발사대를 떠나는 새턴 V"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 12 launch",
+          "note": "구름 낀 하늘로 상승 (같은 필름 다른 순간)"
+        },
+        {
+          "type": "image",
+          "nasa_id": null,
+          "query": "Apollo 12 lightning",
+          "note": "번개 맞은 순간 사진"
+        }
+      ]
+    },
+    {
+      "text": "조종석의 경고등이 *한꺼번에* 켜지고, 전기 장치가 줄줄이 꺼졌죠.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo command module cockpit",
+          "note": "사령선 조종석·계기판"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 12 crew launch",
+          "note": "우주복 입은 승무원"
+        }
+      ]
+    },
+    {
+      "text": "곧이어 *두 번째 번개.* 이번엔 방향을 잡아 주는 장치까지 멈춰 버립니다.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 12 launch",
+          "note": "구름 속으로 사라지는 로켓"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Saturn V launch clouds",
+          "note": "비구름을 뚫는 로켓"
+        }
+      ]
+    },
+    {
+      "text": "관제실 화면의 숫자는 전부 엉망이 됐습니다. 이대로라면, 임무를 *포기*해야 할 상황.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 12 mission control",
+          "note": "휴스턴 관제실 콘솔"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo mission control 1969",
+          "note": "관제 요원들 다른 각도"
+        }
+      ]
+    },
+    {
+      "text": "그때, 한 젊은 엔지니어가 이 화면을 알아봅니다. *훈련 때* 본 적 있는 장면이었거든요.",
+      "shots": [
+        {
+          "type": "image",
+          "nasa_id": null,
+          "query": "John Aaron flight controller",
+          "note": "존 애런 (없으면 관제 요원 클로즈업 영상)"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo mission control console",
+          "note": "콘솔 화면 클로즈업"
+        }
+      ]
+    },
+    {
+      "text": "그가 외친 한마디. \"*[SCE를|에스씨이를] [AUX로!|옥스로!]*\"",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo mission control",
+          "note": "헤드셋 낀 관제 요원"
+        }
+      ]
+    },
+    {
+      "text": "관제실에서도 무슨 말인지 아는 사람이 거의 없었습니다. 선장조차, 그 스위치가 어디 있는지 몰랐죠.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 12 mission control",
+          "note": "관제실 전경"
+        },
+        {
+          "type": "image",
+          "nasa_id": null,
+          "query": "Apollo 12 Pete Conrad",
+          "note": "선장 피트 콘래드"
+        }
+      ]
+    },
+    {
+      "text": "그런데 *단 한 사람,* 앨런 빈이 그 위치를 알고 있었습니다. 스위치를 올리자, 화면이 *다시 살아납니다.*",
+      "shots": [
+        {
+          "type": "image",
+          "nasa_id": null,
+          "query": "Alan Bean Apollo 12",
+          "note": "앨런 빈"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo command module switches",
+          "note": "스위치·계기판 조작"
+        }
+      ]
+    },
+    {
+      "text": "아폴로 12호는 그대로 날아가, 달에 *무사히* 내려앉았습니다.",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 12 lunar surface",
+          "note": "달 착륙·월면 활동 16mm 필름"
+        },
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 12 moonwalk",
+          "note": "월면 활동 다른 장면"
+        }
+      ]
+    },
+    {
+      "text": "여러분이라면 그 순간, 아무도 모르는 한마디를 외칠 수 있었을까요?",
+      "shots": [
+        {
+          "type": "video",
+          "nasa_id": null,
+          "start": 0,
+          "query": "Apollo 12 splashdown",
+          "note": "귀환·착수 또는 지구 전경"
+        },
+        {
+          "type": "image",
+          "nasa_id": null,
+          "query": "Apollo 12 crew",
+          "note": "승무원 3인 사진"
+        }
+      ]
+    }
+  ]
+}
