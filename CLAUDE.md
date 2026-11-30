@@ -19,7 +19,9 @@
   | 영상 길이·해상도 / 특정 시각 프레임 | `python scripts/frames.py <ep> <키|파일> --info` / `--at 12.5` |
   | 나레이션 | `python scripts/tts_typecast.py <ep>` |
   | 렌더 / 검증 | `python scripts/render.py <ep>` / `python scripts/verify.py <ep>` |
-  | 임시 파일 정리 | `python scripts/clean.py <ep>` |
+  | 임시 파일 정리 | `python scripts/clean.py <ep>` (잘못 받은 소재 파일만: `--bad-assets`) |
+  | 후보 썸네일 한 장으로 보기 | `python scripts/thumb_grid.py <폴더> [--glob "s02_*.jpg"]` |
+  | archive 항목 라이선스·파일 확인 | `python scripts/ia_files.py <identifier> ...` |
 
 ## 화면 규칙 (모든 렌더에 적용)
 - 9:16, 1080x1920, 30fps.

@@ -46,11 +46,18 @@ download = nasa.download
 # ---------------- Internet Archive ----------------
 def ia_search(query, media_type, n=12):
     mt = "movies" if media_type == "video" else "image"
-    q = f"({query}) AND mediatype:{mt} AND (licenseurl:*publicdomain* OR licenseurl:*zero* OR licenseurl:*licenses/by/* OR collection:prelinger)"
-    params = urllib.parse.urlencode([("q", q), ("rows", str(n)), ("output", "json"),
+    # licenseurl 앞쪽 와일드카드(*publicdomain*)는 archive.org 검색이 거부하므로, 라이선스는 받아 온 뒤 여기서 판정한다.
+    q = f"({query}) AND mediatype:{mt}"
+    params = urllib.parse.urlencode([("q", q), ("rows", str(n * 4)), ("output", "json"),
                                      ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "year"),
                                      ("fl[]", "licenseurl"), ("fl[]", "collection")])
-    docs = get_json(f"https://archive.org/advancedsearch.php?{params}")["response"]["docs"]
+    data = get_json(f"https://archive.org/advancedsearch.php?{params}")
+    if "response" not in data:
+        sys.exit(f"[오류] Internet Archive 검색 실패: {str(data)[:300]}")
+    docs = data["response"]["docs"]
+    # 허용 라이선스(PD·CC0·CC BY·Prelinger)를 앞으로, 나머지(⚠)는 뒤로
+    ok = lambda d: bool(IA_OK.search(d.get("licenseurl") or "")) or "prelinger" in str(d.get("collection", ""))
+    docs = sorted(docs, key=lambda d: not ok(d))[:n]
     out = []
     for d in docs:
         lic = d.get("licenseurl") or ""
@@ -76,6 +83,10 @@ def ia_pick(files, media_type):
                 return max(hit, key=lambda f: int(f.get("size", 0) or 0))["name"]
         if cands:
             return cands[0]["name"]
+        # mp4가 없는 항목(오래된 업로드): 다른 동영상 형식 중 가장 큰 파일
+        other = [f for f in files if f.get("name", "").lower().endswith((".mpeg", ".mpg", ".ogv", ".m4v", ".mov", ".avi"))]
+        if other:
+            return max(other, key=lambda f: int(f.get("size", 0) or 0))["name"]
     else:
         cands = [f for f in files if f.get("name", "").lower().endswith((".jpg", ".jpeg", ".png"))
                  and "thumb" not in f.get("name", "").lower()]
@@ -121,6 +132,32 @@ def wm_search(query, media_type, n=12):
                     "center": "Wikimedia Commons / " + _strip_html((ext.get("Artist") or {}).get("value", ""))[:40],
                     "license": lic or "(라이선스 표기 없음)", "risk": not ok, "thumb": ii.get("thumburl")})
     return out
+
+
+def wm_download(url, dest, tries=6):
+    """Commons 파일 받기: Wikimedia 정책대로 연락처가 있는 User-Agent를 쓰고, 429(요청 과다)면 기다렸다 다시."""
+    import time
+    import urllib.error
+    url = urllib.parse.quote(url, safe=":/?=&~%")
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=WM_UA), timeout=900) as r, \
+                    open(tmp, "wb") as f:
+                while True:
+                    chunk = r.read(1 << 20)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+            tmp.replace(dest)
+            time.sleep(1.0)  # 연속 요청 간격
+            return
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or k == tries - 1:
+                raise
+            wait = int(e.headers.get("Retry-After") or 0) or 5 * (2 ** k)
+            print(f"  (429 요청 과다 — {wait}초 뒤 다시)")
+            time.sleep(min(wait, 120))
 
 
 def wm_item(title):
@@ -217,7 +254,8 @@ def fetch_one(ep, source, sid, media_type, key):
         if not find_asset_file(ep, key):
             name = ia_pick(files, media_type)
             if not name:
-                sys.exit(f"[오류] archive {sid}: 받을 파일 없음")
+                names = [(f.get("name"), f.get("format")) for f in files][:30]
+                sys.exit(f"[오류] archive {sid}: 받을 파일 없음 — 파일 목록: {names}")
             download(f"https://archive.org/download/{urllib.parse.quote(sid)}/{urllib.parse.quote(name)}",
                      adir / f"{key}.{name.rsplit('.', 1)[-1].lower()}")
         by = "/licenses/by/" in lic
@@ -236,7 +274,9 @@ def fetch_one(ep, source, sid, media_type, key):
         if not url:
             sys.exit(f"[오류] commons {sid}: 파일 URL 없음")
         if not find_asset_file(ep, key):
-            download(url, adir / f"{key}.{url.rsplit('.', 1)[-1].lower()}")
+            # 파일 URL 뒤에 ?utm_... 쿼리가 붙어 오므로 확장자는 경로 부분에서만 뽑는다
+            ext = urllib.parse.urlparse(url).path.rsplit(".", 1)[-1].lower()
+            wm_download(url.split("?", 1)[0], adir / f"{key}.{ext}")
         by = ok and not re.match(r"(public domain|pd|cc0|cc[- ]zero)", lic, re.I)
         return {"title": sid, "date": "", "credit": artist or "Wikimedia Commons", "url": page, "license": lic,
                 "attribution_required": by, "rights_warning": not ok}

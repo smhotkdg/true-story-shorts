@@ -54,10 +54,22 @@
 여러분이 보기에, 이 전쟁의 승자는 누구인가요? 🤔
 
 📼 영상 출처
-- 에뮤 영상: Wikimedia Commons (작가·라이선스는 아래 목록)
-- 기록 필름: Internet Archive (퍼블릭 도메인)
-(영상 완성 후 sources.json 기준으로 채우기)
-※ 에뮤·밀밭 영상은 이해를 돕기 위한 자료 화면입니다.
+[기록 필름 · Internet Archive, 퍼블릭 도메인]
+- "The Employment of Machine Guns in Attack" (U.S. Army Training Film TF-28, 1936) — archive.org/details/TF-28
+- "Journalism" (1940, Prelinger Archives) — archive.org/details/Journali1940
+[Wikimedia Commons · CC BY]
+- "Emu Close Up - Lagos Zoo" — Glen Bowman, CC BY 2.0
+- "Emu gnangarra 20210901" — Gnangarra, CC BY 2.5 AU
+- "2023-08-18 ZOO LJUBLJANA - Dromaius novaehollandiae" — NaIzletuSi, CC BY 3.0
+- "2023-02-17 ZOO LJUBLJANA Dromaius novaehollandiae EMU" — NaIzletuSi, CC BY 3.0
+- "Emus running" — Rob Bixby, CC BY 2.0
+- "ASMR field of wheat - nature" — Coup 53, CC BY 3.0
+- "Underwood 315 portable typewriter" — Erik Pålsson, CC BY 3.0
+- "Dromaius novaehollandiae close-up" — Louise Docker, CC BY 2.0
+- "Emu-Close-Up-Moodbidri" — Vaikoovery, CC BY 3.0
+- "Emu and chicks" — Functionalimagery, CC BY 4.0
+(원본 페이지 주소는 sources.json의 url 참고. 일부 영상은 잘라서 사용)
+※ 에뮤·밀밭 영상과 기록 필름은 이해를 돕기 위한 자료 화면이며, 1932년 실제 장면이 아닙니다.
 
 #에뮤전쟁 #호주 #에뮤 #역사 #실화 #쇼츠 #실화필름
 ```

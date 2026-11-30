@@ -144,7 +144,7 @@ def ink_bbox_x(img, y0, y1, thr=60):
     return (cols[0], cols[-1]) if cols else None
 
 
-VIDEO_EXT = (".mp4", ".mov", ".webm")
+VIDEO_EXT = (".mp4", ".mov", ".webm", ".ogv", ".mpeg", ".mpg", ".m4v", ".avi")
 ASSET_EXT = VIDEO_EXT + (".jpg", ".jpeg", ".png", ".tif")
 
 

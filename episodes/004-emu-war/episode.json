@@ -10,19 +10,19 @@
       "shots": [
         {
           "source": "commons",
-          "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "Dromaius novaehollandiae head",
-          "note": "정면을 노려보는 에뮤 얼굴 (웃긴 표정)"
+          "type": "image",
+          "id": "Emu Close Up - Lagos Zoo - The Algarve, Portugal (1736418238).jpg",
+          "query": "emu head close-up",
+          "note": "정면을 노려보는 에뮤 얼굴 (웃긴 표정)",
+          "dur": 2.2
         },
         {
           "source": "commons",
           "type": "video",
-          "id": null,
-          "start": 0,
+          "id": "Emu gnangarra 20210901.webm",
+          "start": 6.5,
           "query": "Dromaius novaehollandiae walking",
-          "note": "걸어오는 에뮤"
+          "note": "고개를 들고 선 야생 에뮤 (서호주)"
         }
       ]
     },
@@ -32,26 +32,19 @@
         {
           "source": "commons",
           "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "emus running",
-          "note": "떼로 달리는 에뮤"
+          "id": "2023-08-18 ZOO LJUBLJANA - Dromaius novaehollandiae.webm",
+          "start": 10.5,
+          "query": "emu close",
+          "note": "가까이 걸어가는 키 큰 에뮤",
+          "dur": 2.6
         },
         {
           "source": "commons",
           "type": "video",
-          "id": null,
-          "start": 0,
+          "id": "ASMR field of wheat - nature.webm",
+          "start": 2,
           "query": "wheat field wind",
           "note": "바람에 흔들리는 밀밭"
-        },
-        {
-          "source": "commons",
-          "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "Dromaius novaehollandiae group",
-          "note": "에뮤 무리"
         }
       ]
     },
@@ -61,26 +54,26 @@
         {
           "source": "archive",
           "type": "video",
-          "id": null,
-          "start": 0,
+          "id": "TF-28",
+          "start": 662.0,
           "query": "1930s army trucks",
-          "note": "1930년대 군용 트럭·병사 (기록 필름, 분위기 컷)"
+          "note": "달려가는 군용 트럭 (1936 미 육군 훈련 필름, 분위기 컷)"
         },
         {
           "source": "archive",
           "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "Lewis gun",
-          "note": "루이스 기관총 기록 필름 (1차대전 훈련 영상 등)"
+          "id": "TF-28",
+          "start": 1560.0,
+          "query": "machine gun",
+          "note": "기관총을 거치한 병사들"
         },
         {
-          "source": "commons",
+          "source": "archive",
           "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "rifle cartridges",
-          "note": "오래된 탄약 클로즈업"
+          "id": "TF-28",
+          "start": 643.5,
+          "query": "ammunition boxes",
+          "note": "탄약 상자를 들고 가는 병사들"
         }
       ]
     },
@@ -90,18 +83,19 @@
         {
           "source": "archive",
           "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "machine gun training film",
-          "note": "기관총을 조준하는 옛 필름"
+          "id": "TF-28",
+          "start": 1184.5,
+          "query": "machine gun aiming",
+          "note": "기관총을 조준하는 병사",
+          "dur": 2.5
         },
         {
-          "source": "commons",
+          "source": "archive",
           "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "emu running",
-          "note": "카메라 쪽으로 달려오는 에뮤"
+          "id": "TF-28",
+          "start": 1160.2,
+          "query": "machine gun jam",
+          "note": "기관총을 만지작거리는 병사 (고장)"
         }
       ]
     },
@@ -111,18 +105,10 @@
         {
           "source": "commons",
           "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "emus running",
-          "note": "흩어져 달아나는 에뮤"
-        },
-        {
-          "source": "commons",
-          "type": "video",
-          "id": null,
-          "start": 0,
+          "id": "Emus running.webm",
+          "start": 17.2,
           "query": "emu running field",
-          "note": "들판을 질주하는 에뮤"
+          "note": "달아나는 에뮤"
         }
       ]
     },
@@ -132,18 +118,18 @@
         {
           "source": "archive",
           "type": "video",
-          "id": null,
-          "start": 0,
+          "id": "TF-28",
+          "start": 1576.0,
           "query": "machine gun firing old film",
-          "note": "연사하는 옛 기관총 필름"
+          "note": "기관총을 쏘는 병사"
         },
         {
           "source": "commons",
-          "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "Dromaius novaehollandiae",
-          "note": "멀뚱히 쳐다보는 에뮤"
+          "type": "image",
+          "id": "Emu-Close-Up-Moodbidri.JPG",
+          "query": "emu portrait",
+          "note": "철망 너머 멀뚱히 쳐다보는 에뮤",
+          "dur": 2.2
         }
       ]
     },
@@ -153,18 +139,18 @@
         {
           "source": "commons",
           "type": "video",
-          "id": null,
-          "start": 0,
+          "id": "Underwood 315 portable typewriter.webm",
+          "start": 2,
           "query": "typewriter typing",
           "note": "옛날 타자기 타이핑 (분위기)"
         },
         {
           "source": "commons",
-          "type": "video",
-          "id": null,
-          "start": 0,
+          "type": "image",
+          "id": "Dromaius novaehollandiae close-up.jpg",
           "query": "Dromaius novaehollandiae head",
-          "note": "당당한 에뮤 클로즈업"
+          "note": "당당한 에뮤 클로즈업",
+          "dur": 2.2
         }
       ]
     },
@@ -174,18 +160,18 @@
         {
           "source": "archive",
           "type": "video",
-          "id": null,
-          "start": 0,
+          "id": "Journali1940",
+          "start": 518.0,
           "query": "1930s newspaper printing press",
-          "note": "1930년대 신문 인쇄기 기록 필름"
+          "note": "돌아가는 신문 윤전기 (1940 기록 필름)"
         },
         {
           "source": "commons",
           "type": "video",
-          "id": null,
-          "start": 0,
+          "id": "Emu gnangarra 20210901.webm",
+          "start": 0.5,
           "query": "emu walking",
-          "note": "유유히 걸어가는 에뮤 뒷모습"
+          "note": "멀리서 유유히 걷는 에뮤"
         }
       ]
     },
@@ -195,18 +181,18 @@
         {
           "source": "commons",
           "type": "video",
-          "id": null,
-          "start": 0,
-          "query": "emu outback Western Australia",
-          "note": "호주 오지의 에뮤"
+          "id": "2023-08-18 ZOO LJUBLJANA - Dromaius novaehollandiae.webm",
+          "start": 6.0,
+          "query": "emu walking",
+          "note": "나란히 당당하게 걷는 에뮤들"
         },
         {
           "source": "commons",
-          "type": "video",
-          "id": null,
-          "start": 0,
+          "type": "image",
+          "id": "Emu and chicks.jpg",
           "query": "emu chicks",
-          "note": "새끼와 함께 걷는 에뮤"
+          "note": "새끼와 함께 걷는 에뮤",
+          "dur": 2.2
         }
       ]
     },
@@ -216,10 +202,10 @@
         {
           "source": "commons",
           "type": "video",
-          "id": null,
-          "start": 0,
+          "id": "2023-02-17 ZOO LJUBLJANA Dromaius novaehollandiae EMU.webm",
+          "start": 20.0,
           "query": "emu portrait",
-          "note": "카메라를 빤히 보는 에뮤 (마무리 컷)"
+          "note": "고개를 들고 정면을 보는 에뮤 (마무리 컷)"
         }
       ]
     }
